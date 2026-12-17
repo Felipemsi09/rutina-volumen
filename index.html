@@ -229,7 +229,8 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
 #hola .emb{width:min(64vw,280px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule2);box-shadow:inset 0 0 0 10px var(--stock),inset 0 0 0 11px var(--rule2),0 30px 60px -30px #000;background:radial-gradient(circle at 50% 40%,#1d1d1c,#0d0d0c 70%)}
 #hola .emb svg{width:72%;color:var(--ink)}
 #hola .hi{font:700 clamp(54px,15vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin-top:18px}
-#hola .today{font-size:17px;color:var(--ink2);margin:0}
+#hola .date{font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
+#hola .today{font-size:18px;color:var(--ink2);margin:0}
 #hola .today b{color:var(--ink)}
 #hola .go{margin-top:22px;min-height:56px;padding:0 40px;border-radius:999px;border:0;background:var(--ink);color:#0b0b0d;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 #hola .web{position:absolute;top:0;right:0;width:min(60vw,320px);color:var(--ink);opacity:.06;pointer-events:none}
@@ -239,7 +240,7 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){
  #hola{transition:opacity .4s var(--ease),visibility 0s linear .4s}
  #hola .in>*{animation:rise .6s var(--ease) both}
- #hola .in>:nth-child(2){animation-delay:.08s}#hola .in>:nth-child(3){animation-delay:.14s}#hola .in>:nth-child(4){animation-delay:.2s}
+ #hola .in>:nth-child(2){animation-delay:.08s}#hola .in>:nth-child(3){animation-delay:.14s}#hola .in>:nth-child(4){animation-delay:.2s}#hola .in>:nth-child(5){animation-delay:.26s}
  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
  #hola .go:active{transform:scale(.96)}
 }
@@ -276,14 +277,15 @@ body.locked{overflow:hidden}
  <svg class="web" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
  <svg class="web b" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
  <div class="in">
-  <div class="emb"><svg class="" viewBox="0 0 200 90" aria-hidden="true"><path fill="currentColor" d="M100 26 L96 11 L93 22 Q86 25 79 20 Q60 6 30 10 Q10 14 0 34 Q14 30 24 37 Q30 47 41 45 Q49 55 61 51 Q71 61 85 57 Q93 71 100 86 Q107 71 115 57 Q129 61 139 51 Q151 55 159 45 Q170 47 176 37 Q186 30 200 34 Q190 14 170 10 Q140 6 121 20 Q114 25 107 22 L104 11 Z"/></svg></div>
+  <div class="emb"><svg class="" viewBox="0 0 200 90" aria-hidden="true"><path fill="currentColor" d="M100 31 L 104 31 L 109 11 L 113 30 Q 117 35 124 30 Q 152 4 199 22 Q 185 28 181 45 Q 171 36 158 47 Q 147 40 140 59 Q 127 52 117 66 Q 106 66 100 88 Q 94 66 83 66 Q 73 52 60 59 Q 53 40 42 47 Q 29 36 19 45 Q 15 28 1 22 Q 48 4 76 30 Q 83 35 87 30 L 91 11 L 96 31 L 100 31 Z"/></svg></div>
   <p class="hi" id="hola-t">Hola Felipe</p>
+  <p class="date" id="hola-date"></p>
   <p class="today" id="hola-d"></p>
   <button class="go" type="button" id="hola-go">Entrar</button>
  </div>
 </div>
 <header class="pad">
- <svg class="deco-bat" viewBox="0 0 200 90" aria-hidden="true"><path fill="currentColor" d="M100 26 L96 11 L93 22 Q86 25 79 20 Q60 6 30 10 Q10 14 0 34 Q14 30 24 37 Q30 47 41 45 Q49 55 61 51 Q71 61 85 57 Q93 71 100 86 Q107 71 115 57 Q129 61 139 51 Q151 55 159 45 Q170 47 176 37 Q186 30 200 34 Q190 14 170 10 Q140 6 121 20 Q114 25 107 22 L104 11 Z"/></svg>
+ <svg class="deco-bat" viewBox="0 0 200 90" aria-hidden="true"><path fill="currentColor" d="M100 31 L 104 31 L 109 11 L 113 30 Q 117 35 124 30 Q 152 4 199 22 Q 185 28 181 45 Q 171 36 158 47 Q 147 40 140 59 Q 127 52 117 66 Q 106 66 100 88 Q 94 66 83 66 Q 73 52 60 59 Q 53 40 42 47 Q 29 36 19 45 Q 15 28 1 22 Q 48 4 76 30 Q 83 35 87 30 L 91 11 L 96 31 L 100 31 Z"/></svg>
  <svg class="deco-web" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
  <div class="wrap">
   <div class="top">
@@ -795,7 +797,8 @@ $('tskip').addEventListener('click',()=>{clearInterval(tInt);tInt=null;$('timer'
 function holaHoy(){
  const d=DAYS[todayIdx],c=cfg(S.week);
  const libre=d.rest||(d.id=='TC'&&c.b=='b1');
- $('hola-d').innerHTML=libre?`Hoy, ${d.w.toLowerCase()}, toca <b>descanso</b>. Semana ${S.week} de 18.`:`Hoy toca <b>${d.n}</b> · semana ${S.week} de 18.`;
+ $('hola-date').textContent='Hoy es '+new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+ $('hola-d').innerHTML=libre?`Toca <b>descanso</b> · semana ${S.week} de 18.`:`Toca <b>${d.n}</b> · semana ${S.week} de 18.`;
 }
 function holaFuera(){const h=$('hola');if(!h||h.classList.contains('out'))return;h.classList.add('out');document.body.classList.remove('locked');setTimeout(()=>h.remove(),450)}
 $('hola-go').addEventListener('click',holaFuera);

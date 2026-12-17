@@ -1,6 +1,6 @@
 // Guarda la página y sus fuentes para que abra sin señal en el gimnasio.
 // Sube VERSION cada vez que cambies index.html para que el celular baje la nueva.
-const VERSION = 'rutina-v2';
+const VERSION = 'rutina-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

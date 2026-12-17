@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060607">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rutina">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Rutina de volumen</title>
+<meta name="claude:search" content="Rutina de gimnasio de cinco días para el celular, organizada por semana y por día, con series, repeticiones, RIR, tempo, descanso y músculos trabajados en cada ejercicio. Calcula el peso de cada ejercicio a partir de tu peso de 8 repeticiones, marca las series hechas y lanza un temporizador de descanso. Incluye el plan de 18 semanas con descargas, qué hacer en los años siguientes, el volumen por músculo, el cardio de definición y una guía de comida, sueño y suplementos que calcula calorías, proteína y horarios de cafeína según tu peso y tu hora de dormir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:dark;
+ --ink0:#060607;--bg:#0b0b0d;--bg2:#0f0f12;--stock:#141417;--stock2:#1a1a1e;--stock3:#222227;
+ --rule:#26262b;--rule2:#36363d;
+ --ink:#f1eee8;--ink2:#bdb9b1;--mut:#8f8b84;
+ --stamp:#ff5b3d;--stamp-d:#c43a22;
+ --blue:#2f6fe8;--red:#d8352c;--yel:#f2c230;--grn:#22a35e;
+ --blue-t:#93b4ff;--red-t:#ff8a80;--grn-t:#6fdca1;--yel-t:#f5d36b;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --lift:inset 0 1px 0 rgba(255,255,255,.055),0 1px 0 rgba(0,0,0,.7),0 14px 28px -16px rgba(0,0,0,.9);
+ --ease:cubic-bezier(.22,1,.36,1);
+ accent-color:var(--stamp);caret-color:var(--stamp)
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior-y:none;scrollbar-color:var(--rule2) var(--bg);background:var(--bg)}
+::selection{background:color-mix(in srgb,var(--stamp) 40%,transparent);color:#fff}
+::placeholder{color:var(--mut);opacity:1}
+button,a,summary,label{touch-action:manipulation}
+button,summary,.links a{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px;
+ background:radial-gradient(110% 520px at 50% 0,#18181c 0,rgba(24,24,28,0) 100%),var(--bg)}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:.005em;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,6vw,38px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0 0 10px}
+b{font-weight:600}
+small{color:var(--mut)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
+.lbl,.fields dt,.rirline dt,.wu-h,.stub-h{font:600 11px/1.2 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fields dd,.rirline dd,.k,.wk,.load output,.br b,.kc,.steps li b,.tempo b,#tclock,.wu-s{font-variant-numeric:tabular-nums}
+.pad{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+
+/* Cabecera: negro tinta con la barra de discos */
+header{background:linear-gradient(180deg,var(--ink0),#0a0a0c);color:var(--ink);padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:16px;border-bottom:1px solid var(--rule)}
+header p{color:var(--ink2);margin:6px 0 0;font-size:15px}
+.weeks{display:flex;align-items:center;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 4px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.weeks::-webkit-scrollbar{display:none}
+.wk{flex:none;scroll-snap-align:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--c);color:#fff;font:700 16px "Barlow Condensed",sans-serif;display:grid;place-items:center;position:relative;opacity:.5;filter:saturate(.7);
+ box-shadow:inset 0 0 0 4px rgba(0,0,0,.28),inset 0 0 0 11px rgba(255,255,255,.07),inset 0 -2px 4px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.6)}
+.wk[data-t=dl]{color:#17140a}
+.wk[aria-pressed=true]{width:58px;height:58px;font-size:24px;opacity:1;filter:none;box-shadow:inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 15px rgba(255,255,255,.08),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 2px var(--ink0),0 0 0 4px var(--ink),0 6px 16px rgba(0,0,0,.7)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+@media(max-width:560px){.legend{display:grid;grid-template-columns:repeat(2,max-content)}}
+
+/* Pestañas de día: barra pegada con cristal ahumado */
+nav.days{position:sticky;top:0;z-index:5;background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--rule)}
+nav.days .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-block:8px}
+.dy{border:0;background:none;border-radius:8px;padding:6px 2px;min-height:50px;display:grid;align-content:center;gap:1px;line-height:1.1;color:var(--ink)}
+.dy span{font:600 10px/1.2 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.dy b{font:700 clamp(13px,3.4vw,17px)/1.1 "Barlow Condensed",sans-serif;overflow:hidden}
+.dy[aria-pressed=true]{background:var(--ink);color:#0b0b0d}
+.dy[aria-pressed=true] span{color:#45423d}
+.dy.off b{opacity:.42}
+
+/* Aviso de la semana: hoja impresa */
+.banner{position:relative;background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:16px 16px 14px;margin:18px 0 8px;box-shadow:var(--lift)}
+.banner h3{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.banner h3::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--bc,var(--blue));box-shadow:inset 0 0 0 3px rgba(0,0,0,.3)}
+.banner p{color:var(--ink2)}
+.banner p:last-child{margin:0}
+.banner .note b,.banner p b{color:var(--ink)}
+.banner .tr{background:var(--stock3)}
+.rirline{display:flex;align-items:stretch;gap:0;margin:0 0 2px;background:var(--stock2);border:1px solid var(--rule2);border-radius:8px;overflow:hidden}
+.rirline>div{flex:1 1 0;padding:8px 10px;border-left:1px solid var(--rule2)}
+.rirline>div:first-child{border-left:0}
+.rirh{display:block;margin:14px 0 6px}
+.rirline dt{margin:0 0 2px}
+.rirline dd{margin:0;font:700 24px/1 "Barlow Condensed",sans-serif}
+
+.sess{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:26px 0 12px}
+.sess h2{margin:0}
+.sess small{font-size:15px;color:var(--ink2)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin:6px 0 10px}
+.tog{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:600;cursor:pointer}
+.tog input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:48px;height:28px;border-radius:14px;background:var(--stock3);box-shadow:inset 0 0 0 1px var(--rule2);position:relative;cursor:pointer}
+.tog input::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink2);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tog input:checked{background:var(--stamp);box-shadow:none}
+.tog input:checked::before{transform:translateX(20px);background:#fff}
+.ghost{background:none;border:0;padding:0 4px;min-height:44px;color:var(--mut);font-size:15px;text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:5px}
+.links{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;padding:2px 40px 8px 0;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;color:var(--ink2);text-decoration:none;background:var(--stock);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+@media(min-width:760px){.links{flex-wrap:wrap;padding-right:0;-webkit-mask-image:none;mask-image:none}}
+
+/* Tarjeta de intento */
+.ex{position:relative;background-color:var(--stock);background-image:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 120px),var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:16px 16px 6px;margin:14px 0;box-shadow:var(--lift)}
+.ex.ss{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule2))}
+.ex.now{border-color:color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:var(--lift),0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+.ex.done{opacity:.55}
+.eh{display:flex;gap:12px;align-items:flex-start}
+.k{flex:none;width:42px;height:42px;border-radius:50%;background:var(--stock2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule2);display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif}
+.ex.ss .k{background:color-mix(in srgb,var(--blue) 30%,var(--stock2));box-shadow:inset 0 0 0 1px var(--blue)}
+.ex.now .k{background:var(--ink);color:#0b0b0d;box-shadow:none}
+.ex.done .k{background:none;color:var(--stamp);box-shadow:inset 0 0 0 2px var(--stamp)}
+.eh h3{margin-bottom:4px;font-size:24px}
+.mus{font-size:15px;color:var(--ink2);margin:0}
+.mus b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue-t);margin-top:6px}
+.tag.add{color:#0b0b0d;background:var(--ink);border-radius:4px;padding:2px 7px;margin-top:6px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 12px;border:1px solid var(--rule2);border-radius:8px;overflow:hidden;background:var(--stock2)}
+.fields>div{padding:8px 8px 9px;border-left:1px solid var(--rule2);display:grid;align-content:space-between;gap:4px}
+.fields>div:first-child{border-left:0}
+.fields dt{margin:0;letter-spacing:.08em}
+.fields dd{margin:0;font:700 22px/1.05 "Barlow Condensed",sans-serif}
+.load{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 12px}
+.load label{font-size:15px;font-weight:600}
+.load input{width:96px;font:700 20px "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--rule2);background:var(--bg);min-height:46px;color:var(--ink)}
+.load output{font:700 28px/1 "Barlow Condensed",sans-serif;color:var(--stamp)}
+.load .hint{font-size:14px;color:var(--mut);flex:1 1 100%}
+.wu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}
+.wu-h{flex:1 1 100%}
+.wu-s{font:700 17px/1 "Barlow Condensed",sans-serif;border:1px dashed var(--rule2);border-radius:6px;padding:7px 10px;color:var(--ink)}
+.wu-n{flex:1 1 100%;font-size:13px;color:var(--mut)}
+.wu-0 .wu-n{font-size:14px}
+.stub{position:relative;margin:0 -16px;padding:16px 16px 12px;border-top:2px dashed var(--rule2)}
+.stub::before,.stub::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule2)}
+.stub::before{left:-10px}.stub::after{right:-10px}
+.stub-h{display:block;margin-bottom:8px}
+.sets{display:flex;flex-wrap:wrap;gap:8px}
+.set{position:relative;flex:1 1 0;max-width:136px;min-width:62px;min-height:56px;border-radius:8px;border:1px solid var(--rule2);background:var(--bg);color:var(--ink);font:700 21px/1 "Barlow Condensed",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.set[aria-pressed=true]{color:var(--stamp);border-color:color-mix(in srgb,var(--stamp) 60%,transparent);background:color-mix(in srgb,var(--stamp) 9%,var(--bg))}
+.set[aria-pressed=true]::after{content:"";width:7px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.set[aria-pressed=true]::before{content:"";position:absolute;inset:5px;border:2px solid color-mix(in srgb,var(--stamp) 55%,transparent);border-radius:50%/40%;transform:rotate(-6deg);pointer-events:none}
+details{margin:4px -16px 0;padding:0 16px;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--ink2);min-height:46px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 4px 12px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:translateY(4px) rotate(-135deg)}
+details p{font-size:15px;margin:2px 0 10px;max-width:68ch;color:var(--ink2)}
+.rest{text-align:center;padding:34px 18px;background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule2);border-radius:10px;margin:18px 0;box-shadow:var(--lift)}
+.rest h3{font-size:30px;margin-bottom:8px}
+.rest p{color:var(--ink2)}
+
+/* Secciones de consulta */
+section{margin-top:44px;padding-top:30px;border-top:1px solid var(--rule)}
+section>p{max-width:68ch;color:var(--ink2)}
+section>p b{color:var(--ink)}
+.bars{display:grid;gap:9px}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.br .tr{height:12px;background:var(--stock2);border-radius:3px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px var(--rule)}
+.br .fl{height:100%;background:var(--stamp);border-radius:3px}
+.br .zn{position:absolute;top:0;bottom:0;border-left:1px dashed var(--ink2);opacity:.55}
+.br b{text-align:right;font:700 19px "Barlow Condensed",sans-serif;white-space:nowrap;min-width:2.4em}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.steps{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.steps li b{font:700 19px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.steps li span{color:var(--ink2)}
+.tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0;border:1px solid var(--rule2);border-radius:8px;overflow:hidden;background:var(--stock)}
+.tempo div{padding:12px 10px;text-align:center;border-left:1px solid var(--rule2)}
+.tempo div:first-child{border-left:0}
+.tempo b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--stamp);margin-bottom:4px}
+.tempo span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.box{background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule);border-radius:10px;padding:16px;box-shadow:var(--lift)}
+.box h3{font-size:21px;margin-bottom:8px}
+.box p,.box li{color:var(--ink2)}
+.box b{color:var(--ink)}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:5px 0;font-size:15px}
+.box li::marker{color:var(--mut)}
+.box ol{margin:0;padding-left:20px}
+.ruled{gap:0 28px}
+.ruled .box{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;padding:16px 0 10px}
+.ruled .box h3{font-size:20px}
+.vin{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px}
+.vin label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.vin input{font:700 20px "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--rule2);background:var(--stock);min-height:46px;width:160px;color:var(--ink)}
+h3.sh{font-size:28px;margin:40px 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.fase{background-color:color-mix(in srgb,var(--fc) 7%,var(--stock));background-image:var(--grain);border:1px solid color-mix(in srgb,var(--fc) 45%,var(--rule2));border-radius:10px;padding:16px;box-shadow:var(--lift)}
+.fase h3{display:flex;align-items:center;gap:10px}
+.fase h3::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--fc);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+.fase .kc{display:block;font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:8px 0 2px}
+.fase dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:15px;padding-top:12px;border-top:1px solid var(--rule2)}
+.fase dt{color:var(--mut)}.fase dd{margin:0;font-weight:600}
+
+/* Cronómetro de descanso */
+#timer{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(6,6,7,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule2);color:var(--ink);display:none;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px))}
+#timer.on{display:block}
+#timer .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#tclock{font:700 46px/1 "Barlow Condensed",sans-serif;min-width:3.2em}
+#tname{flex:1 1 140px;font-size:15px;color:var(--ink2)}
+#timer button{background:var(--stock3);border:1px solid var(--rule2);color:var(--ink);border-radius:8px;min-height:46px;padding:0 16px;font-weight:600}
+#timer.end{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
+#timer.end #tname{color:#2b2925}
+#timer.end button{background:#0b0b0d;color:var(--ink);border-color:#0b0b0d}
+footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid var(--rule);margin-top:48px}
+
+/* Estados de interacción */
+@media (hover:hover) and (pointer:fine){
+ .dy:not([aria-pressed=true]):hover,.links a:hover{background:var(--stock2);color:var(--ink)}
+ .wk:not([aria-pressed=true]):hover{opacity:.85;filter:none}
+ .set:not([aria-pressed=true]):hover{border-color:var(--ink2)}
+ .ghost:hover{color:var(--ink)}
+ summary:hover{color:var(--ink)}
+ #timer button:hover{border-color:var(--ink2)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .wk{transition:width .25s var(--ease),height .25s var(--ease),opacity .2s,filter .2s,transform .12s var(--ease)}
+ .dy,.set,.links a,.ghost,#timer button{transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
+ .tog input,.tog input::before,summary::after{transition:background-color .2s var(--ease),transform .2s var(--ease)}
+ .set:active,.dy:active,.links a:active,#timer button:active,.wk:active{transform:scale(.96)}
+ .set.just::before{animation:stamp .34s var(--ease) both}
+ .set.just::after{animation:ink .34s var(--ease) both}
+ @keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.35)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+ @keyframes ink{from{opacity:0}to{opacity:1}}
+}
+@media(max-width:520px){
+ .fields dd{font-size:19px}.fields>div{padding:8px 6px}.fields dt{font-size:10px;letter-spacing:.06em}
+ .br{grid-template-columns:8.6em minmax(0,1fr) auto;font-size:14px}
+ .tempo b{font-size:26px}.tempo div{padding:10px 6px}
+ .steps li{grid-template-columns:4.6em minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="pad">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Rutina de volumen</h1>
+    <p id="sub">Semana 1 · Bloque 1</p>
+   </div>
+  </div>
+  <div class="weeks" id="weeks" aria-label="Semana del plan"></div>
+  <div class="legend">
+   <span><i style="--c:#2f6fe8"></i>Bloque 1 (4 días)</span>
+   <span><i style="--c:#d8352c"></i>Bloque 2 (5 días)</span>
+   <span><i style="--c:#22a35e"></i>Bloque 3 opcional</span>
+   <span><i style="--c:#f2c230"></i>Descarga</span>
+  </div>
+ </div>
+</header>
+
+<nav class="days pad" aria-label="Día de la semana"><div class="wrap row" id="days"></div></nav>
+
+<main class="pad">
+ <div class="wrap">
+  <div class="banner" id="wkban"></div>
+  <div class="tools">
+   <label class="tog"><input type="checkbox" id="defmode" role="switch"> Estoy en definición (déficit)</label>
+   <button class="ghost" id="reset" type="button">Desmarcar series de hoy</button>
+  </div>
+  <nav class="links" aria-label="Secciones"><a href="#day">Rutina de hoy</a><a href="#volumen">Series por músculo</a><a href="#leer">RIR y pesos</a><a href="#tempo">Tempo</a><a href="#orden">Orden y calentamiento</a><a href="#plan">Plan de 18 semanas</a><a href="#despues">Después</a><a href="#vida">Comida, sueño y suplementos</a></nav>
+  <div id="day"></div>
+
+  <section id="volumen">
+   <h2>Series semanales por músculo</h2>
+   <p>Cuenta como el estudio de Pelland: 1 serie para el músculo principal y ½ para los que ayudan. La línea punteada marca 10 series (zona de eficiencia alta) y 20 (a partir de ahí cada serie rinde bastante menos).</p>
+   <div class="bars" id="bars"></div>
+   <p class="note" id="volnote"></p>
+  </section>
+
+  <section id="leer">
+   <h2>Cómo leer cada ejercicio</h2>
+   <div class="grid2">
+    <div class="box">
+     <h3>RIR: repeticiones en reserva</h3>
+     <p>Las repeticiones que todavía podrías hacer con buena técnica al terminar la serie. RIR 0 = fallo (no sale ni una más). RIR 2 = te quedaban dos.</p>
+     <ul>
+      <li><b>Pesados con barra:</b> RIR 2 (1-3). Nunca al fallo.</li>
+      <li><b>Máquinas y compuestos guiados:</b> RIR 1-2.</li>
+      <li><b>Aislamiento:</b> RIR 0-1, la última serie puede ir a 0.</li>
+     </ul>
+     <p class="note">Casi todos creemos tener 1 repetición menos de reserva de la real. Cada 2-3 semanas lleva al fallo la última serie de un ejercicio de máquina para calibrarte.</p>
+    </div>
+    <div class="box">
+     <h3>C8: tu peso de 8 repeticiones</h3>
+     <p>El peso con el que hoy puedes hacer como máximo 8 repeticiones en ese ejercicio. Escríbelo en la casilla de cada tarjeta y la página calcula el peso de la serie según las repeticiones y el RIR de la semana.</p>
+     <ul>
+      <li>Si con un peso haces 6 al fallo, tu C8 es ~5 % menos.</li>
+      <li>La primera serie es de prueba: si no cuadra con el RIR, ajusta. Manda el RIR, no el número.</li>
+      <li>Mide tu C8 con el tempo de la tarjeta. Si hasta ahora bajabas el peso rápido, con bajadas de 3 s empieza ~5-10 % más ligero (estimación, no medición).</li>
+      <li>Los pesos quedan guardados solo en este navegador.</li>
+     </ul>
+    </div>
+    <div class="box">
+     <h3>Doble progresión</h3>
+     <p>Mantén el peso hasta que hagas todas las series en el tope del rango con el RIR indicado. Entonces sube el incremento más pequeño (≈2,5-5 % en torso, ≈5 % en pierna) y vuelve al inicio del rango.</p>
+    </div>
+    <div class="box">
+     <h3>Superseries (5a / 5b)</h3>
+     <p>Haz la serie de «a», descansa 45-60 s, haz la de «b», descansa 60-90 s y vuelve a «a». Son músculos que no compiten, así que ahorras tiempo sin perder crecimiento.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="tempo">
+   <h2>Tempo: cómo bajar y cómo subir</h2>
+   <p>Cada tarjeta trae un tempo de cuatro cifras. Ejemplo <b>3-1-X-0</b>. Los pesados con barra van a 2-0-X-0; las máquinas, a 3-1-X-0; el aislamiento, con 1 s de pausa en el estiramiento o arriba.</p>
+   <div class="tempo">
+    <div><b>3</b><span>s bajando (excéntrica)</span></div>
+    <div><b>1</b><span>s de pausa abajo, en estiramiento</span></div>
+    <div><b>X</b><span>subir con intención rápida (concéntrica)</span></div>
+    <div><b>0</b><span>s de pausa arriba</span></div>
+   </div>
+   <div id="tempofx"></div>
+  </section>
+
+  <section id="orden">
+   <h2>Orden de los ejercicios</h2>
+   <p>Cada día alterna músculos opuestos: pecho y espalda en torso, cuádriceps y femoral en pierna. No es casualidad, y es mejor que hacer los dos de pecho seguidos.</p>
+   <div class="grid2 ruled">
+    <div class="box"><h3>Para crecer, el orden casi no importa</h3><p>En un metaanálisis de 11 estudios, el músculo creció igual con cualquier orden. La fuerza sí subió más en los ejercicios hechos al principio (Nunes 2021). Por eso el primero del día es el que más quieres progresar.</p></div>
+    <div class="box"><h3>Alternar conserva el volumen</h3><p>Hechos uno detrás de otro, dos ejercicios del mismo músculo bajan el volumen total y dos de músculos opuestos lo mantienen (Zhang 2025, 19 estudios). Con descanso completo la diferencia es menor, pero el segundo ejercicio de pecho igual arranca más cansado. Alternando, entre tus dos ejercicios de pecho pasan 6-10 minutos y llegas más fresco.</p></div>
+    <div class="box"><h3>Si vas corto de tiempo</h3><p>Puedes alternar las series de dos ejercicios opuestos: una de pecho, 90 s, una de espalda, 90 s, y otra vez. La sesión fue un ~36 % más corta con el mismo crecimiento (Burke 2025). En otro ensayo la fuerza máxima subió algo menos (Iversen 2024). Úsalo en máquinas y aislamiento, no en los pesados con barra.</p></div>
+   </div>
+  </section>
+
+  <section id="calentar">
+   <h2>Calentamiento y aproximación</h2>
+   <p>Sigue aproximando, pero según el ejercicio. Cada tarjeta ya trae sus series de aproximación con el peso calculado desde tu C8.</p>
+   <ol class="steps">
+    <li><b>5 min</b><span>Bici, elíptica o caminata rápida. Opcional si vas justo: la aproximación específica es lo que más cuenta.</span></li>
+    <li><b>1.º del día</b><span>3 series: 8 reps con ~50 %, 4 con ~70 % y 2 con ~85 % del peso de trabajo.</span></li>
+    <li><b>Músculo nuevo</b><span>En un compuesto o máquina: 2 series, 6 reps con ~50 % y 3 con ~80 %. En aislamiento: 1 serie de 8 con ~50 %.</span></li>
+    <li><b>Ya caliente</b><span>Si el músculo ya trabajó antes en la sesión: 1 serie de tanteo (4 reps con ~70 %) en compuestos y máquinas, y nada en aislamiento ni en abdomen.</span></li>
+    <li><b>Reglas</b><span>Repeticiones bajas y lejos del fallo, 60-90 s entre ellas. No cuentan para el volumen: su trabajo es que la primera serie efectiva salga bien, no cansarte.</span></li>
+   </ol>
+   <p class="note">Una aproximación que termina cerca del peso de trabajo mejoró la velocidad y el trabajo de las primeras series más que una sola serie ligera (Ribeiro 2020 y un estudio de 2021, hombres entrenados). Ningún estudio ha probado que calentar evite lesiones con pesas (McCrary 2015). El reparto exacto de series es práctica de entrenadores, no un protocolo probado.</p>
+  </section>
+
+  <section id="senales">
+   <h2>Cuándo subir series y cuándo frenar</h2>
+   <div class="grid2">
+    <div class="box"><h3>Sube series solo si</h3><ul><li>Tus repeticiones con el mismo peso y RIR se mantienen o suben.</li><li>Llegas recuperado a cada sesión (nota 4-5 de 5).</li><li>No estás en déficit calórico.</li></ul></div>
+    <div class="box"><h3>Bajan las repeticiones</h3><ul><li>Dos sesiones seguidas con menos reps al mismo peso y RIR: sube el RIR en 1.</li><li>Si sigue cayendo, quita 1-2 series de ese músculo la semana siguiente.</li></ul></div>
+    <div class="box"><h3>No te recuperas o duele</h3><ul><li>Agujetas que siguen al volver a entrenar el músculo, o dolor en una articulación: no añadas series y cambia a una variante menos exigente.</li></ul></div>
+    <div class="box"><h3>Fatiga general</h3><ul><li>Una semana o más durmiendo peor, pulso en reposo más alto o sin ganas: adelanta la descarga.</li></ul></div>
+   </div>
+   <p class="note">Estas reglas son una heurística, no un protocolo validado. Lleva registro: peso × reps × RIR en cada serie y cómo llegas del 1 al 5.</p>
+  </section>
+
+  <section id="plan">
+   <h2>El plan de 18 semanas</h2>
+   <ol class="steps" id="plansteps"></ol>
+  </section>
+
+  <section id="despues">
+   <h2>Después de la semana 18</h2>
+   <p>El progreso se frena con los años: en atletas entrenados el músculo casi no creció con un programa que sí hizo crecer a principiantes (Ahtiainen 2003). No hay ensayos de varios años, así que este plan es una propuesta construida con la evidencia, no un programa probado.</p>
+   <ol class="steps">
+    <li><b>Año 1</b><span>Repite ciclos de 5-6 semanas subiendo series + 1 semana de descarga. Cada 2-3 ciclos, haz 3-4 semanas de tu estilo anterior (6-8 reps, 2 series por ejercicio, cerca del fallo): conserva la fuerza y deja descansar el volumen. Periodizar así mejora la fuerza máxima, no más músculo (Moesgaard 2022).</span></li>
+    <li><b>Año 2</b><span>Fases de especialización de 6-8 semanas para 1-2 músculos (hombro lateral, dorsal, pecho superior, brazos), con el resto a un tercio de su volumen: un tercio bastó para mantener el músculo en jóvenes (Bickel 2011). Rota ejercicios de forma planificada entre bloques, no al azar.</span></li>
+    <li><b>Año 3+</b><span>Ganancias lentas, del orden de 1-3 kg de músculo al año según modelos de entrenadores. La prioridad pasa a los puntos débiles, la cintura estrecha y la salud.</span></li>
+    <li><b>Poco tiempo</b><span>En viajes o épocas cargadas, 1 sesión por semana con 1 serie por ejercicio y la misma carga mantiene músculo y fuerza (Spiering 2021). Pausas de 3 semanas cada 6 no cambiaron el músculo ganado en 24 semanas (Ogasawara 2013).</span></li>
+    <li><b>Técnicas</b><span>Drop sets, rest-pause y superseries ahorran tiempo, pero con el mismo volumen no dan más músculo (Havers 2026; Enes 2021). Úsalas cuando la sesión se alarga.</span></li>
+    <li><b>Salud</b><span>Combinar fuerza y cardio se asocia con un 40 % menos de mortalidad (RR 0,60; Momma 2022, estudios observacionales). Mantén ≥150 min de cardio a la semana todo el año, no solo en definición.</span></li>
+   </ol>
+   <p class="note">Expectativa realista para un intermedio: ~0,25-0,5 kg de músculo al mes (modelo de Alan Aragon, opinión experta).</p>
+  </section>
+
+  <section id="cardio">
+   <h2>Cardio en la fase de definición</h2>
+   <p>Las pesas no cambian. Durante el déficit no subas series: quédate en el volumen que ya alcanzaste, pero tampoco lo recortes. Mejor bicicleta o caminata en pendiente que correr, y lejos de los días de pierna.</p>
+   <ol class="steps" id="cardiosteps"></ol>
+  </section>
+
+  <section id="vida">
+   <h2>Comida, sueño y suplementos</h2>
+   <p>Resumen del informe «Físico a largo plazo y suplementos». Escribe tu peso y tu hora de dormir: las cantidades y los horarios se ajustan solos.</p>
+   <div class="vin">
+    <label for="peso">Tu peso (kg)<input id="peso" type="number" inputmode="decimal" min="35" max="200" step="0.5"></label>
+    <label for="dormir">Hora de dormir<input id="dormir" type="time"></label>
+   </div>
+   <p class="note" id="pesonote"></p>
+
+   <h3 class="sh">Comida según la fase</h3>
+   <div class="grid3" id="fases"></div>
+   <p class="note">Las calorías por kilo son un punto de partida. Tu número real sale de pesarte en ayunas cada mañana 2-3 semanas: si la media semanal no se mueve, esas son tus calorías de mantenimiento. Ajusta en pasos de 100-200 kcal. Si hoy te sobra grasa abdominal, empieza por definición o mantenimiento durante el bloque 1.</p>
+   <div class="grid2" style="margin-top:14px">
+    <div class="box"><h3>Proteína: el número fijo</h3><ul><li>Al menos 4 tomas de 30-45 g repartidas en el día.</li><li>La «ventana anabólica» de 30-60 min es un mito: manda el total del día (Schoenfeld 2013).</li><li>Proteína antes de dormir (skyr, queso fresco batido o caseína, 25-30 g) solo si te falta para el total.</li><li>Vegetal o animal da parecido si llegas a la cantidad.</li></ul></div>
+    <div class="box"><h3>La comida antes de entrenar</h3><ul><li>1-3 h antes: 25-40 g de proteína y 80-120 g de carbohidrato, con poca grasa. Ejemplo: arroz con pollo, o yogur griego con plátano y pan integral.</li><li>Si solo tienes 30-60 min: batido de proteína con un plátano.</li><li>Después: 30-45 g de proteína en 1-2 h si la comida anterior fue hace más de 4-5 h.</li></ul></div>
+    <div class="box"><h3>«Dieta balanceada» en números</h3><ul><li>Fibra: 35-40 g al día (legumbre 3-4 veces por semana, integrales, fruta entera).</li><li>Frutas y verduras: 500-800 g al día.</li><li>Grasa: nunca por debajo del 20 % de las calorías: las dietas muy bajas en grasa bajan la testosterona ~10-15 %.</li><li>Ultraprocesados como excepción: con ellos se comieron ~500 kcal más al día sin notarlo (Hall 2019).</li><li>Agua: orina pálida; 400-550 ml 2-4 h antes de entrenar.</li></ul></div>
+    <div class="box"><h3>Alcohol</h3><ul><li>Idealmente 0, y nunca la noche del entrenamiento.</li><li>En dosis altas tras entrenar bajó la construcción de músculo un 24 % aunque se tomó con proteína (Parr 2014).</li><li>Desde ~2 bebidas reduce el sueño REM y la recuperación nocturna.</li></ul></div>
+   </div>
+
+   <h3 class="sh">Sueño y recuperación</h3>
+   <div class="banner" style="--bc:var(--red)">
+    <h3>Dormir 5,5 horas no es mejor que 8,5: es peor</h3>
+    <p>En Nedeltcheva 2010, 10 personas hicieron la misma dieta (~1.450 kcal) dos veces, 14 días cada vez, cambiando solo el tiempo en cama. Perdieron el mismo peso en la báscula (~3 kg), pero no lo mismo:</p>
+    <div class="bars" style="margin:10px 0">
+     <div class="br"><span>Grasa, 8,5 h</span><div class="tr"><div class="fl" style="width:58%;background:var(--grn)"></div></div><b>1,4 kg</b></div>
+     <div class="br"><span>Grasa, 5,5 h</span><div class="tr"><div class="fl" style="width:25%;background:var(--grn)"></div></div><b>0,6 kg</b></div>
+     <div class="br"><span>Masa magra, 8,5 h</span><div class="tr"><div class="fl" style="width:63%"></div></div><b>1,5 kg</b></div>
+     <div class="br"><span>Masa magra, 5,5 h</span><div class="tr"><div class="fl" style="width:100%"></div></div><b>2,4 kg</b></div>
+    </div>
+    <p>Durmiendo poco perdieron un 55 % menos de grasa y un 60 % más de masa magra, y tuvieron más hambre. Es un estudio pequeño y sin pesas, pero Wang 2018 encontró lo mismo.</p>
+   </div>
+   <p>Tu día tipo según tu hora de dormir:</p>
+   <ol class="steps" id="diatipo"></ol>
+   <div class="grid2" style="margin-top:14px">
+    <div class="box"><h3>Cuánto y cómo dormir</h3><ul><li>7,5-9 h de sueño real: 8-9 h en cama (8,5 h en cama dieron solo 7 h 25 min de sueño).</li><li>Misma hora de levantarte todos los días, ±30 min también el fin de semana: la regularidad se asoció con 20-48 % menos mortalidad (Windred 2024).</li><li>Siesta de 20-30 min entre 13:00 y 16:00 si dormiste poco, al menos 30 min antes de entrenar. No sustituye la noche.</li><li>Dormitorio fresco, oscuro y en silencio. Insomnio de más de 3 meses: terapia cognitivo-conductual (TCC-I), no somníferos por tu cuenta.</li></ul></div>
+    <div class="box"><h3>Lo que frena el músculo</h3><ul><li>Una noche sin dormir bajó un 18 % la construcción de proteína muscular (Lamon 2021).</li><li>Dormir poco hace comer ~385 kcal más al día (Al Khatib 2017).</li><li>Baño de hielo después de entrenar: el crecimiento fue 0,36 sin agua fría y 0,14 con ella (Piñero 2024). Evítalo en fases de ganancia.</li><li>Ibuprofeno a diario (1.200 mg) frenó el crecimiento en 8 semanas (Lilja 2023). Uno puntual por una lesión no es problema.</li></ul></div>
+    <div class="box"><h3>Fuera del gym</h3><ul><li>8.000-10.000 pasos al día: el beneficio de salud se estabiliza ahí (Paluch 2022).</li><li>Levántate de la silla cada 30-60 min.</li><li>Fumar baja ~37 % la construcción de músculo.</li><li>El estrés alto se asoció con menos ganancia de fuerza y recuperación más lenta.</li></ul></div>
+    <div class="box"><h3>Orden de importancia</h3><ol><li>Sueño</li><li>Comida: calorías y proteína</li><li>Descargas y volumen bien dosificado</li><li>Estrés</li><li>Masaje, rodillo, sauna: bienestar, no más músculo</li></ol></div>
+   </div>
+
+   <h3 class="sh">Antes de entrenar y suplementos</h3>
+   <div class="grid2">
+    <div class="box"><h3>Qué tomar antes de entrenar</h3><ol><li><b>Café o pastilla de cafeína</b>: rinden igual (Hodgson 2013). <span id="cafdosis"></span></li><li><b>Pre-entreno comercial</b>: solo si tiene sello Informed Sport o NSF Certified for Sport, muestra la dosis de cada ingrediente y trae ≤300 mg de cafeína. De media traen ~250 mg, varios ingredientes por debajo de la dosis útil, y el 54 % de usuarios reporta efectos secundarios.</li><li><b>Bebida energética</b>, la peor: con la misma cafeína alargó más el intervalo QT del corazón y subió más la presión que la cafeína sola (Fletcher 2017), y suma azúcar.</li></ol><p class="note">Sin estimulantes: citrulina 6-8 g, 40-60 min antes (+6 % de repeticiones, efecto pequeño).</p></div>
+    <div class="box"><h3>Lo que sí vale la pena</h3><ol><li><b>Creatina monohidrato 3-5 g al día</b>, a cualquier hora, sin fase de carga: +1,1 kg de masa magra de media (+1,46 kg en hombres). No daña el riñón en personas sanas; un ensayo de 2025 no vio cambios en el pelo.</li><li><b>Proteína en polvo</b> solo para completar tu proteína del día. Mejor suero certificado: más de 2/3 de 23 productos superaron el umbral de plomo de Consumer Reports.</li><li><b>Cafeína</b>, opcional.</li><li><b>Vitamina D, hierro, zinc, magnesio</b> solo si un análisis muestra déficit.</li><li><b>Omega-3</b>: mejor pescado azul 2 veces por semana.</li></ol></div>
+    <div class="box"><h3>No gastes en esto</h3><ul><li>BCAA, HMB, glutamina, tirosina: sin efecto si comes proteína suficiente.</li><li>Beta-alanina y bicarbonato: sirven para esfuerzos de 1-4 min, no para series de 20-60 s.</li><li>Ashwagandha: subida pequeña de testosterona y 25 casos de daño hepático; prohibida en Dinamarca desde 2023.</li><li>«Potenciadores de testosterona» y quemagrasas (sinefrina, yohimbina): sin beneficio claro y con riesgos.</li></ul></div>
+    <div class="box"><h3>En la etiqueta, evita</h3><ul><li>«Mezcla patentada» sin dosis por ingrediente.</li><li>DMAA, DMHA (octodrina, 2-aminoisoheptano), DMBA, fenibut, yohimbina.</li><li>Más de 300 mg de cafeína por toma.</li></ul><p class="note">Con hipertensión, arritmias, ansiedad, insomnio o medicación estimulante, consulta al médico antes de tomar cafeína o pre-entrenos.</p></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<footer class="pad"><div class="wrap">Basado en el informe «Volumen semanal de series y rutina» (Pelland 2026, Remmert 2026, Robinson 2024-2025, Refalo 2023-2024 y otros). Las cargas, la estructura y las reglas de ajuste son una propuesta construida a partir de esa evidencia, no un programa probado tal cual en un estudio.</div></footer>
+
+<div id="timer" role="timer" aria-live="polite">
+ <div class="row">
+  <div id="tclock">0:00</div>
+  <div id="tname">Descanso</div>
+  <button type="button" id="tplus">+15 s</button>
+  <button type="button" id="tskip">Saltar</button>
+ </div>
+</div>
+
+<script>
+{
+const DAYS=[
+ {id:'TA',n:'Torso A',wd:'Lun',w:'Lunes',min:'65-70'},
+ {id:'PA',n:'Pierna A',wd:'Mar',w:'Martes',min:'65'},
+ {id:'R1',n:'Descanso',wd:'Mié',w:'Miércoles',rest:1},
+ {id:'TB',n:'Torso B',wd:'Jue',w:'Jueves',min:'70-75'},
+ {id:'PB',n:'Pierna B',wd:'Vie',w:'Viernes',min:'65'},
+ {id:'TC',n:'Torso C',wd:'Sáb',w:'Sábado',min:'45'},
+ {id:'R2',n:'Descanso',wd:'Dom',w:'Domingo',rest:1}
+];
+const MUS=['Pecho','Espalda','Cuádriceps','Isquiotibiales','Glúteos','Deltoides lateral','Deltoides posterior','Deltoides anterior','Bíceps','Tríceps','Gemelos','Abdomen'];
+// c: p=pesado con barra, m=compuesto guiado/máquina, a=aislamiento, z=abdomen
+const EX=[
+ {id:'banca',d:'TA',k:'1',n:'Press de banca con barra',s:3,r:[5,7],c:'p',rest:'3 min',rs:180,t:'2-0-X-0',m:{Pecho:1,'Tríceps':.5,'Deltoides anterior':.5},q:'Escápulas juntas y hacia abajo, pies firmes, arco natural. Baja la barra a la parte baja del pecho con los codos a 45-70°, toca sin rebotar y empuja hacia arriba y un poco hacia atrás.'},
+ {id:'remob',d:'TA',k:'2',n:'Remo con barra',alt:'o remo en T con pecho apoyado si te molesta la zona lumbar',s:3,r:[6,8],c:'p',rest:'2-3 min',rs:150,t:'2-0-X-0',m:{Espalda:1,'Bíceps':.5,'Deltoides posterior':.5},q:'Torso inclinado ~45°, espalda neutra. Lleva la barra al ombligo tirando con los codos; nada de impulso con las caderas.'},
+ {id:'incmc',d:'TA',k:'3',n:'Press inclinado con mancuernas',alt:'banco a 30°',s:3,r:[8,10],c:'m',rest:'2 min',rs:120,t:'3-1-X-0',m:{Pecho:1,'Tríceps':.5,'Deltoides anterior':.5},q:'Banco a 30°. Baja las mancuernas hasta sentir el estiramiento del pecho, con los codos algo por debajo de los hombros.'},
+ {id:'jalon',d:'TA',k:'4',n:'Jalón al pecho, agarre neutro',s:3,r:[8,10],c:'m',rest:'2 min',rs:120,t:'2-1-X-1',m:{Espalda:1,'Bíceps':.5},q:'Deja que la barra suba del todo para estirar el dorsal. Baja llevando los codos hacia las costillas y aprieta 1 s abajo.'},
+ {id:'latp',d:'TA',k:'5a',ss:'5b',n:'Elevación lateral en polea',s:3,r:[12,15],c:'a',rest:'45-60 s → 5b',rs:50,t:'2-0-1-0',m:{'Deltoides lateral':1},q:'Polea baja por detrás del cuerpo. Sube el brazo hacia un lado hasta la altura del hombro, guiando con el codo.'},
+ {id:'tricoh',d:'TA',k:'5b',ss:'5a',n:'Extensión de tríceps por encima de la cabeza en polea',s:3,r:[10,12],c:'a',rest:'60-90 s → 5a',rs:75,t:'3-1-1-0',m:{'Tríceps':1},q:'De espaldas a la polea, codos junto a la cabeza. Baja hasta el máximo estiramiento: esta versión hizo crecer el tríceps ~1,4 veces más que con el brazo abajo (Maeo 2023).'},
+ {id:'curlinc',d:'TA',k:'6',n:'Curl inclinado con mancuernas',s:2,r:[10,12],c:'a',rest:'60-90 s',rs:75,t:'3-1-1-0',m:{'Bíceps':1},q:'Banco a 45-60°, brazos colgando por detrás del cuerpo. Sube sin adelantar los codos.'},
+
+ {id:'sentb',d:'PA',k:'1',n:'Sentadilla trasera',alt:'o hack si se te rompe la técnica',s:3,r:[5,7],c:'p',rest:'3 min',rs:180,t:'2-0-X-0',m:{'Cuádriceps':1,'Glúteos':.5},q:'Pies a la anchura de los hombros, rodillas en la línea de los pies. Baja al menos hasta que el muslo quede paralelo al suelo, con el torso firme.'},
+ {id:'pmr',d:'PA',k:'2',n:'Peso muerto rumano',s:3,r:[6,8],c:'p',rest:'2-3 min',rs:150,t:'3-0-1-0',m:{Isquiotibiales:1,'Glúteos':.5},q:'Rodillas ligeramente flexionadas. Lleva la cadera hacia atrás con la barra pegada a las piernas hasta sentir el estiramiento del isquio, sin redondear la espalda.'},
+ {id:'prensa',d:'PA',k:'3',n:'Prensa de piernas, recorrido profundo',s:4,s1:3,r:[10,12],c:'m',rest:'2 min',rs:120,t:'3-1-X-0',m:{'Cuádriceps':1,'Glúteos':.5},q:'Baja tanto como puedas sin que la pelvis se despegue del respaldo. Sin bloquear las rodillas arriba.'},
+ {id:'curls',d:'PA',k:'4',n:'Curl femoral sentado',s:3,r:[10,12],c:'a',rest:'90 s',rs:90,t:'3-1-1-0',m:{Isquiotibiales:1},q:'Inclínate un poco hacia delante para estirar más el isquio: sentado dio ~14 % de crecimiento frente a ~9 % tumbado (Maeo 2021). La última serie, al fallo.'},
+ {id:'talpie',d:'PA',k:'5a',ss:'5b',n:'Elevación de talones de pie',s:3,r:[10,15],c:'a',rest:'45-60 s → 5b',rs:50,t:'2-2-1-1',m:{Gemelos:1},q:'Pausa de 1-2 s abajo, en máximo estiramiento, para no rebotar con el tendón. Sube del todo.'},
+ {id:'crunch',d:'PA',k:'5b',ss:'5a',n:'Crunch en polea',s:3,r:[10,15],c:'z',rest:'60-90 s → 5a',rs:75,t:'2-0-1-1',m:{Abdomen:1},q:'De rodillas, cuerda junto a la cabeza. Enrolla la columna llevando el pecho hacia la pelvis; la cadera no se mueve.'},
+
+ {id:'militar',d:'TB',k:'1',n:'Press militar sentado',alt:'barra o mancuernas',s:3,r:[6,8],c:'p',rest:'2-3 min',rs:150,t:'2-0-X-0',m:{'Deltoides anterior':1,'Deltoides lateral':.5,'Tríceps':.5},q:'Respaldo casi vertical, abdomen firme. Baja hasta la barbilla o la parte alta del pecho y empuja en línea recta.'},
+ {id:'domin',d:'TB',k:'2',n:'Dominadas',alt:'con lastre si haces más de 10, o jalón supino',bw:1,s:3,r:[6,10],c:'m',rest:'2-3 min',rs:150,t:'2-1-X-0',m:{Espalda:1,'Bíceps':.5},q:'Cuelga con los brazos estirados, sube hasta pasar la barbilla y baja controlado hasta estirar del todo.'},
+ {id:'banca2',d:'TB',k:'3',n:'Press de banca con barra o mancuernas',alt:'segundo día de press en la semana',s:3,r:[8,10],c:'p',rest:'2 min',rs:120,t:'2-0-X-0',m:{Pecho:1,'Tríceps':.5,'Deltoides anterior':.5},q:'Misma técnica que el lunes, con más repeticiones. Si usas mancuernas, baja hasta sentir el estiramiento.'},
+ {id:'remomaq',d:'TB',k:'4',n:'Remo en máquina con pecho apoyado',alt:'o remo en polea baja',s:3,r:[10,12],c:'m',lastz:1,rest:'90-120 s',rs:105,t:'2-1-X-1',m:{Espalda:1,'Bíceps':.5,'Deltoides posterior':.5},q:'Estira los brazos del todo y deja que los omóplatos se separen; tira con los codos y aprieta 1 s atrás. La última serie, al fallo.'},
+ {id:'apert',d:'TB',k:'5a',ss:'5b',n:'Aperturas en polea o pec deck',s:3,r:[12,15],c:'a',rest:'45-60 s → 5b',rs:50,t:'3-1-1-0',m:{Pecho:1},q:'Codos ligeramente flexionados y fijos. Abre hasta un buen estiramiento del pecho y cierra con control.'},
+ {id:'pajaro',d:'TB',k:'5b',ss:'5a',n:'Pájaros en máquina',alt:'deltoides posterior',s:2,r:[12,15],c:'a',rest:'60-90 s → 5a',rs:75,t:'2-0-1-1',m:{'Deltoides posterior':1},q:'Brazos casi rectos. Abre hacia atrás sin juntar los omóplatos: el trabajo es del hombro, no de la espalda.'},
+ {id:'latmc',d:'TB',k:'6a',ss:'6b',n:'Elevación lateral con mancuernas',s:3,r:[12,20],c:'a',rest:'45-60 s → 6b',rs:50,t:'2-0-1-0',m:{'Deltoides lateral':1},q:'Ligeramente inclinado hacia delante. Sube hasta la altura del hombro; las parciales al final de la serie valen.'},
+ {id:'tricp',d:'TB',k:'6b',ss:'6a',n:'Extensión de tríceps en polea',s:2,r:[12,15],c:'a',rest:'60-90 s → 6a',rs:75,t:'2-0-1-1',m:{'Tríceps':1},q:'Codos pegados al cuerpo. Extiende del todo y aprieta 1 s abajo.'},
+ {id:'curlbay',d:'TB',k:'7',n:'Curl bayesiano en polea',alt:'brazo detrás del cuerpo',s:2,r:[12,15],c:'a',rest:'60 s',rs:60,t:'3-1-1-0',m:{'Bíceps':1},q:'De espaldas a la polea baja, el brazo empieza detrás del cuerpo para estirar el bíceps. Un brazo y luego el otro.'},
+
+ {id:'hack',d:'PB',k:'1',n:'Hack squat o sentadilla en Smith',alt:'sentadilla trasera si priorizas su fuerza (entonces RIR 2)',s:3,r:[8,10],c:'m',rest:'2-3 min',rs:150,t:'3-1-X-0',m:{'Cuádriceps':1,'Glúteos':.5},q:'Pies a media altura de la plataforma. Baja hasta lo más profundo que controles sin que la pelvis se despegue.'},
+ {id:'hipt',d:'PB',k:'2',n:'Hip thrust con barra o en máquina',s:3,r:[8,10],c:'m',rest:'2 min',rs:120,t:'2-0-X-1',m:{'Glúteos':1,Isquiotibiales:.5},q:'Espalda alta apoyada en el banco, barbilla hacia el pecho. Sube hasta la línea hombro-cadera-rodilla y aprieta 1 s arriba.'},
+ {id:'bulg',d:'PB',k:'3',n:'Sentadilla búlgara',alt:'por pierna',s:2,r:[10,12],c:'m',rest:'90 s',rs:90,t:'3-1-X-0',m:{'Cuádriceps':1,'Glúteos':.5},q:'Pie trasero sobre el banco. Baja la rodilla trasera casi al suelo. Empieza por la pierna más débil.'},
+ {id:'extq',d:'PB',k:'4a',ss:'4b',n:'Extensión de cuádriceps',s:3,s1:2,r:[12,15],c:'a',rest:'45-60 s → 4b',rs:50,t:'2-1-1-1',m:{'Cuádriceps':1},q:'Respaldo algo reclinado para estirar más el recto femoral. Aprieta 1 s arriba. La última serie, al fallo.'},
+ {id:'curlt',d:'PB',k:'4b',ss:'4a',n:'Curl femoral tumbado',s:3,r:[10,12],c:'a',rest:'60-90 s → 4a',rs:75,t:'3-0-1-0',m:{Isquiotibiales:1},q:'Cadera pegada al banco. Baja controlado hasta estirar del todo.'},
+ {id:'talsen',d:'PB',k:'5a',ss:'5b',n:'Elevación de talones sentado',s:3,r:[15,20],c:'a',rest:'45-60 s → 5b',rs:50,t:'2-2-1-1',m:{Gemelos:1},q:'Trabaja sobre todo el sóleo. Pausa abajo, sin rebote.'},
+ {id:'piernas',d:'PB',k:'5b',ss:'5a',n:'Elevación de piernas colgado',alt:'o rueda abdominal',bw:1,s:3,r:[8,15],c:'z',rest:'60 s → 5a',rs:60,t:'2-0-1-1',m:{Abdomen:1},q:'Sube las rodillas enrollando la pelvis hacia arriba, no solo flexionando la cadera. Sin balanceo.'},
+
+ {id:'incmaq',d:'TC',k:'1',n:'Press inclinado en máquina o en Smith',s:3,r:[8,12],c:'m',rest:'2 min',rs:120,t:'3-1-X-0',m:{Pecho:1,'Tríceps':.5,'Deltoides anterior':.5},q:'Banco a 30°. Baja hasta el estiramiento con control.'},
+ {id:'remouni',d:'TC',k:'2',n:'Remo con mancuerna a una mano',alt:'o jalón unilateral',s:3,r:[10,12],c:'m',rest:'90 s',rs:90,t:'2-1-X-1',m:{Espalda:1,'Bíceps':.5,'Deltoides posterior':.5},q:'Deja que el hombro baje para estirar el dorsal; tira hacia la cadera.'},
+ {id:'latmaq',d:'TC',k:'3a',ss:'3b',n:'Elevación lateral en máquina o polea',s:3,r:[12,20],c:'a',rest:'45-60 s → 3b',rs:50,t:'2-0-1-0',m:{'Deltoides lateral':1},q:'Guía con el codo y sube hasta la altura del hombro.'},
+ {id:'facep',d:'TC',k:'3b',ss:'3a',n:'Face pull en polea',s:2,r:[12,15],c:'a',rest:'60-90 s → 3a',rs:75,t:'2-0-1-1',m:{'Deltoides posterior':1},q:'Cuerda a la altura de la cara. Tira separando las manos y rotando los hombros hacia fuera.'},
+ {id:'curlpred',d:'TC',k:'4a',ss:'4b',n:'Curl predicador',alt:'máquina o barra Z',s:2,r:[10,12],c:'a',last0:1,rest:'45-60 s → 4b',rs:50,t:'3-1-1-0',m:{'Bíceps':1},q:'Baja hasta casi estirar el codo, sin soltar la tensión. La última serie, al fallo.'},
+ {id:'frances',d:'TC',k:'4b',ss:'4a',n:'Press francés con mancuernas',s:2,r:[10,12],c:'a',rest:'60-90 s → 4a',rs:75,t:'3-1-1-0',m:{'Tríceps':1},q:'Tumbado, baja las mancuernas detrás de la cabeza para estirar la cabeza larga del tríceps.'}
+];
+// series que se suman (b = bloque, from = semana del bloque desde la que se aplica)
+const ADD=[
+ {b:'b1',from:3,ids:['incmc','jalon','prensa']},
+ {b:'b1',from:4,ids:['apert','remomaq'],cond:'solo si las señales están en verde'},
+ {b:'b2',from:9,ids:['apert','remomaq','prensa','curls']},
+ {b:'b2',from:10,ids:['incmaq','remouni','extq'],cond:'solo si rindes igual o mejor'}
+];
+// RIR por semana: [pesado, máquina, aislamiento, abdomen]
+const RIR={1:['3','3','2','2'],2:['2','2','1','1'],3:['2','1-2','1 (última a 0)','1'],4:['2','1-2','0-1','1'],5:['2','1','0-1','1'],6:['3-4','3','2-3','3'],7:['3','2','1-2','1'],8:['2','1-2','1','1'],9:['2','1','0-1','1'],10:['2','1','0-1','1'],11:['2','1','0 en la última','1'],12:['3-4','3-4','3','3'],18:['3-4','3-4','3','3']};
+const WK={
+ 1:['Aprender los ejercicios','Semana de técnica: ninguna serie al fallo. Usa la primera serie de cada ejercicio para ajustar el peso.'],
+ 2:['Empieza la doble progresión','Si en la semana 1 te pasaste del tope del rango, sube 2,5-5 %.'],
+ 3:['+1 serie en press inclinado, jalón y prensa','Pecho y espalda pasan a 13 series semanales; cuádriceps a 14.'],
+ 4:['+1 serie en aperturas y remo en máquina','Solo si las señales están en verde: repeticiones estables y llegas recuperado.'],
+ 5:['La semana más dura del bloque','Mismo volumen, RIR más bajo en máquinas.'],
+ 6:['Descarga','La mitad de las series, mismas cargas (o −5-10 %) y lejos del fallo. Al final de la semana, prueba cuántas repeticiones haces con tu C8 a RIR 1 y compáralo con la semana 0.'],
+ 7:['Entra el Torso C del sábado','Empieza con prudencia: cargas del final del bloque 1. Las series añadidas en el bloque 1 vuelven a su número base.'],
+ 8:['Doble progresión','Sigue subiendo peso o repeticiones según el rango.'],
+ 9:['+1 serie en aperturas, remo en máquina, prensa y curl femoral sentado','Pecho, espalda y cuádriceps a 16 series semanales.'],
+ 10:['+1 serie en press inclinado, remo a una mano y extensión','Solo si rindes igual o mejor. Pecho, espalda y cuádriceps a 17.'],
+ 11:['La semana más dura del bloque','Aislamiento con la última serie al fallo.'],
+ 12:['Descarga y evaluación','La mitad de las series y RIR 3-4. Mide repeticiones con tu C8, cintura, brazo y muslo, y fotos con la misma luz que en la semana 0. Si no mejoraste más que con tu rutina anterior, no pases al bloque 3: vuelve al volumen más bajo con el que progresabas.'],
+ 13:['Bloque 3: especialización opcional','Elige 1-2 músculos prioritarios (por ejemplo hombro lateral y espalda). Súbeles +1-2 series por semana en sus ejercicios de máquina o aislamiento hasta 18-22 semanales, sin pasar de ~10-11 por sesión. Al resto quítales 1 serie en un ejercicio de aislamiento para dejarlos en 12-15.'],
+ 18:['Descarga, evaluación y siguiente bloque','La mitad de las series y RIR 3-4. Compara medidas y repeticiones con las semanas 0 y 12 y decide el siguiente bloque.']
+};
+const CARDIO={TA:'Caminata de 10-15 min después de comer',PA:'Solo tus pasos diarios',R1:'35-40 min de bicicleta o caminata en pendiente a ritmo moderado (puedes hablar con frases cortas)',TB:'Caminata de 10-15 min después de comer',PB:'Solo tus pasos diarios',TC:'HIIT en bicicleta: 5 min suaves + 8 × (30 s fuerte / 90 s suave) + 5 min suaves',R2:'40 min de cardio moderado o una caminata larga'};
+const TFX=[
+ ['El tempo pesa poco en el crecimiento','Con repeticiones de 0,5 a 8 s el músculo crece parecido (Schoenfeld 2015; Enes 2025: diferencia trivial entre rápido y lento). Por encima de ~10 s por repetición rinde peor. El tempo sirve sobre todo para controlar la técnica y comparar tus cargas semana a semana.'],
+ ['Bajar en 2-3 s, no en 5','Bajar en 2 s permite casi la misma carga que bajar libre; con 5-10 s el peso máximo cae (Wilk 2020). Con 4 s salen ~21 % menos repeticiones y el músculo no crece más (Kojic 2025). Bajar controlado también produjo menos daño muscular que dejar caer el peso rápido (Chapman 2006).'],
+ ['Subir con intención rápida (X)','Intentar mover la barra lo más rápido posible dio el doble de fuerza en banca: +18,2 % frente a +9,7 % a media velocidad (González-Badillo 2014). Subir lento a propósito (superslow, 10 s) dio +15 % de fuerza frente a +39 % con tempo normal (Keeler 2001).'],
+ ['Pausa en el estiramiento (1 s)','Quita el rebote y deja la carga en el músculo donde más se estira. No hay estudios directos de pausa frente a rebote: es práctica de entrenadores. Úsala en máquinas y aislamiento; en los pesados basta con tocar sin rebotar.'],
+ ['Excéntrica y concéntrica cuentan las dos','Entrenar solo la bajada dio 10,0 % de crecimiento frente a 6,8 % solo la subida, diferencia no significativa (Schoenfeld 2017). La sobrecarga excéntrica mejora algo la fuerza, no claramente el músculo.'],
+ ['El tiempo bajo tensión no es la clave','Duplicar el tiempo bajo tensión no dio más músculo (Lacerda 2021: 2 s frente a 6 s; Kojic 2025). Lo que manda es llegar cerca del fallo con buen recorrido.']
+];
+const TYPE={b1:['Bloque 1','#2f6fe8'],dl:['Descarga','#f2c230'],b2:['Bloque 2','#d8352c'],b3:['Bloque 3','#22a35e']};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+
+function cfg(w){
+ if(w<=5)return{t:'b1',b:'b1',aw:w};
+ if(w==6)return{t:'dl',b:'b1',aw:5};
+ if(w<=11)return{t:'b2',b:'b2',aw:w};
+ if(w==12)return{t:'dl',b:'b2',aw:11};
+ if(w<=17)return{t:'b3',b:'b2',aw:Math.min(w-6,11),rw:w-6};
+ return{t:'dl',b:'b2',aw:11};
+}
+function rirFor(w,ex){
+ const c=cfg(w),key=c.t=='dl'?w:(c.rw||w),row=RIR[key]||RIR[11];
+ let v=row[{p:0,m:1,a:2,z:3}[ex.c]];
+ if(c.t!='dl'&&ex.lastz&&ex.c!='a'&&rirNum(v)<=1.5)v+=' (última a 0)';
+ return v;
+}
+function setsFor(w,ex){
+ const c=cfg(w);
+ if(c.b=='b1'&&ex.d=='TC')return{n:0};
+ let n=(c.b=='b1'&&ex.s1)?ex.s1:ex.s,add=null;
+ for(const a of ADD)if(a.b==c.b&&c.aw>=a.from&&a.ids.includes(ex.id)){n++;add=a}
+ if(c.t=='dl')n=Math.max(1,Math.round(n/2));
+ return{n,add:c.t=='dl'?null:add};
+}
+function rirNum(str){const m=String(str).match(/\d/g);if(!m)return 1;const a=m.map(Number);return a.length>1?(a[0]+a[1])/2:a[0]}
+function loadFor(w,ex,c8){
+ if(!(c8>0))return null;
+ const c=cfg(w),rw=c.t=='dl'?c.aw:(c.rw||w),rr=rirNum((RIR[rw]||RIR[11])[{p:0,m:1,a:2,z:3}[ex.c]]);
+ const reps=(ex.r[0]+ex.r[1])/2;
+ return Math.round(c8*38/(30+reps+rr)*2)/2;
+}
+
+let S={week:1,day:null,c8:{},done:{},def:false,peso:null,dormir:'23:00'};
+try{const s=JSON.parse(localStorage.getItem('rutina-vol-v1')||'null');if(s)S=Object.assign(S,s,{day:null})}catch(e){}
+function save(){try{localStorage.setItem('rutina-vol-v1',JSON.stringify({week:S.week,c8:S.c8,done:S.done,def:S.def,peso:S.peso,dormir:S.dormir}))}catch(e){}}
+function hm(t,add){const p=String(t||'23:00').split(':').map(Number),x=(((p[0]*60+(p[1]||0)+add)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function renderVida(){
+ const W=S.peso>0?S.peso:78,r=n=>Math.round(n),r50=n=>(Math.round(n/50)*50).toLocaleString('es'),mt=33*W;
+ $('pesonote').textContent=S.peso>0?`Cálculos para ${fmt(W)} kg.`:'Ejemplo con 78 kg: escribe tu peso para ajustar las cantidades.';
+ const F=[
+  ['Mantenimiento o recomposición','var(--blue)',`≈ ${r50(mt)} kcal`,`rango ${r50(30*W)}-${r50(35*W)} kcal`,'peso estable',[1.6,2.2],[0.8,1.0],`el resto (≈ ${r(4*W)} g)`],
+  ['Volumen lento','var(--red)',`≈ ${r50(mt+150)}-${r50(mt+300)} kcal`,'mantenimiento +150-300 kcal',`+${fmt(W*.0025)} a +${fmt(W*.005)} kg por semana`,[1.6,2.2],[0.8,1.0],`el resto (≈ ${r(4*W)}-${r(5*W)} g)`],
+  ['Definición','var(--grn)',`≈ ${r50(mt-600)}-${r50(mt-400)} kcal`,'mantenimiento −400-600 kcal',`−${fmt(W*.005)} a −${fmt(W*.007)} kg por semana`,[2.2,2.4],[0.6,0.7],`el resto (≈ ${r(2.5*W)}-${r(3*W)} g), sobre todo alrededor del entrenamiento`]
+ ];
+ $('fases').innerHTML=F.map(f=>`<div class="fase" style="--fc:${f[1]}"><h3>${f[0]}</h3><span class="kc">${f[2]}</span><small>${f[3]}</small><dl><dt>Ritmo</dt><dd>${f[4]}</dd><dt>Proteína</dt><dd>${r(W*f[5][0])}-${r(W*f[5][1])} g</dd><dt>Grasa</dt><dd>${r(W*f[6][0])}-${r(W*f[6][1])} g</dd><dt>Carbohidratos</dt><dd>${f[7]}</dd></dl></div>`).join('');
+ const d=S.dormir||'23:00',lo=Math.round(W*2/10)*10,hi=Math.min(200,Math.round(W*2.5/10)*10),top=Math.round(W*3/10)*10;
+ $('cafdosis').textContent=`Para ti: ${lo}-${hi} mg, 45-60 min antes (≈2-2,5 mg/kg). Hasta ~${top} mg solo en sesiones clave. Máximo 400 mg al día sumando todo, y solo antes de las ${hm(d,-780)} (13 h antes de dormir). Un café filtrado trae ~100 mg.`;
+ const T=[
+  [hm(d,480),'Levántate a esta hora todos los días (±30 min). Luz natural pronto.'],
+  ['Hasta '+hm(d,-780),`Cafeína de pre-entreno (${lo}-${hi} mg) solo si entrenas antes de esta hora.`],
+  ['Hasta '+hm(d,-540),'Último café (~100 mg). Después, descafeinado: la cafeína quita ~45 min de sueño y no lo notas.'],
+  ['Todo el día','8.000-10.000 pasos y levantarte de la silla cada 30-60 min. Proteína en 4 tomas.'],
+  ['13:00-16:00','Siesta opcional de 20-30 min si dormiste poco.'],
+  ['Entreno','Si es de noche, sin estimulantes y terminando lo intenso antes de las '+hm(d,-90)+'. Después, comida con 30-45 g de proteína y nada de baño de hielo.'],
+  [hm(d,-60),'Luz tenue y pantallas fuera. Dormitorio fresco y oscuro. Proteína antes de dormir si te falta.'],
+  [d,'A la cama: 8 h en cama ≈ 7-7,5 h de sueño real.']
+ ];
+ $('diatipo').innerHTML=T.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('');
+ const p=$('peso'),dd=$('dormir');
+ if(document.activeElement!==p)p.value=S.peso>0?S.peso:'';
+ if(document.activeElement!==dd)dd.value=d;
+}
+const todayIdx=(new Date().getDay()+6)%7;
+
+function renderWeeks(){
+ let h='';
+ for(let w=1;w<=18;w++){const t=cfg(w).t;h+=`<button class="wk" type="button" data-w="${w}" data-t="${t}" style="--c:${TYPE[t][1]}" aria-pressed="${w==S.week}" aria-label="Semana ${w}, ${TYPE[t][0]}">${w}</button>`}
+ $('weeks').innerHTML=h;
+ const cur=$('weeks').querySelector('[aria-pressed=true]');
+ if(cur){const ws=$('weeks');ws.scrollLeft=cur.offsetLeft-ws.clientWidth/2+cur.offsetWidth/2}
+}
+function renderDays(){
+ const c=cfg(S.week);
+ $('days').innerHTML=DAYS.map((d,i)=>{const off=d.rest||(d.id=='TC'&&c.b=='b1');return `<button class="dy${off?' off':''}" type="button" data-i="${i}" aria-pressed="${i==S.day}"><span>${d.wd}</span><b>${d.rest?'Libre':d.n}</b></button>`}).join('');
+}
+function renderBanner(){
+ const w=S.week,c=cfg(w),info=WK[w]||WK[13],ty=TYPE[c.t];
+ const row=RIR[c.t=='dl'?w:(c.rw||w)]||RIR[11];
+ $('sub').textContent=`Semana ${w} de 18 · ${ty[0]}${c.b=='b1'?' · 4 días':' · 5 días'}`;
+ const ban=$('wkban');ban.style.setProperty('--bc',ty[1]);
+ ban.innerHTML=`<h3>Semana ${w}: ${esc(info[0])}</h3><p>${esc(info[1])}</p>`+
+ `<span class="lbl rirh">RIR esta semana</span><dl class="rirline"><div><dt>Pesados</dt><dd>${row[0]}</dd></div><div><dt>Máquinas</dt><dd>${row[1]}</dd></div><div><dt>Aislamiento</dt><dd>${row[2]}</dd></div></dl>`+
+ (S.def?`<p class="note"><b>En definición:</b> no sumes las series nuevas de esta semana; quédate con el volumen que ya tenías y mantén las cargas.</p>`:'');
+}
+// Series de aproximación: rampa completa en el primer ejercicio, 2 series para un músculo nuevo
+// (la última cerca del peso de trabajo), 1 serie de tanteo si el músculo ya viene caliente.
+function wuPlan(list,w){
+ const seen=new Set(),out={};let first=true;
+ for(const e of list){
+  if(!setsFor(w,e).n)continue;
+  const fresh=Object.keys(e.m).filter(k=>e.m[k]==1).some(m=>!seen.has(m));
+  let p;
+  if(e.c=='z')p=[];
+  else if(first)p=[[8,.5],[4,.7],[2,.85]];
+  else if(e.c=='p'||e.c=='m')p=fresh?[[6,.5],[3,.8]]:[[4,.7]];
+  else p=fresh?[[8,.5]]:[];
+  if(e.bw&&p.length)p='bw';
+  out[e.id]=p;first=false;
+  Object.keys(e.m).forEach(m=>seen.add(m));
+ }
+ return out;
+}
+function wuCount(p){return p=='bw'?2:(p||[]).length}
+function wuHTML(p,ld){
+ const h='<span class="wu-h">Aproximación</span>';
+ if(p=='bw')return `<div class="wu">${h}<span class="wu-s">1-2 × 3-5 reps fáciles</span><span class="wu-n">o un jalón ligero. No cuentan como series y van lejos del fallo.</span></div>`;
+ if(!p||!p.length)return `<div class="wu wu-0">${h}<span class="wu-n">No hace falta: el músculo ya viene caliente. Empieza por la primera serie efectiva.</span></div>`;
+ const kg=x=>fmt(Math.max(2.5,Math.round(ld*x/2.5)*2.5));
+ return `<div class="wu">${h}${p.map(([r,x])=>`<span class="wu-s">${r} × ${ld?kg(x)+' kg':Math.round(x*100)+' %'}</span>`).join('')}<span class="wu-n">${ld?'':'del peso de trabajo. '}No cuentan como series, lejos del fallo, 60-90 s entre ellas.</span></div>`;
+}
+function exCard(ex,w,wu,now){
+ const st=setsFor(w,ex);if(!st.n)return'';
+ const rir=rirFor(w,ex),c8=S.c8[ex.id],ld=loadFor(w,ex,c8),c=cfg(w);
+ const prim=Object.keys(ex.m).filter(k=>ex.m[k]==1),sec=Object.keys(ex.m).filter(k=>ex.m[k]<1);
+ const doneKey=i=>`${w}-${ex.id}-${i}`;
+ let sets='';for(let i=0;i<st.n;i++){const on=!!S.done[doneKey(i)];sets+=`<button class="set" type="button" data-ex="${ex.id}" data-s="${i}" aria-pressed="${on}">S${i+1}</button>`}
+ const all=[...Array(st.n).keys()].every(i=>S.done[doneKey(i)]);
+ const reps=`${ex.r[0]}-${ex.r[1]}`;
+ const pair=ex.ss?EX.find(e=>e.k==ex.ss&&e.d==ex.d):null;
+ let load;
+ if(ex.bw)load=`<span class="hint">Peso corporal. Si haces más del tope del rango con RIR ${esc(rir)}, añade lastre o una variante más difícil.</span>`;
+ else load=`<label for="c8-${ex.id}">Tu C8 (kg)</label><input id="c8-${ex.id}" class="c8" data-ex="${ex.id}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="—" value="${c8>0?c8:''}">`+
+  (ld?`<output>≈ ${fmt(ld)} kg</output><span class="hint">${c.t=='dl'?'mismas cargas que la semana anterior (o −5-10 %)':'redondea al disco o mancuerna más cercano'}</span>`:`<span class="hint">sin C8: elige el peso que te deje RIR ${esc(rir)} al final del rango</span>`);
+ const prog=`Progresión: cuando hagas ${st.n} × ${ex.r[1]} con RIR ${esc(rir)}, sube ${ex.d[0]=='P'?'≈5 %':'≈2,5-5 %'} y vuelve a ${ex.r[0]} repeticiones.`;
+ return `<article class="ex${ex.ss?' ss':''}${all?' done':now?' now':''}" id="ex-${ex.id}">
+ <div class="eh"><span class="k">${ex.k}</span><div><h3>${esc(ex.n)}</h3>${ex.alt?`<p class="mus">${esc(ex.alt)}</p>`:''}<p class="mus"><b>${prim.join(', ')}</b>${sec.length?` · ayudan: ${sec.join(', ')} (½ serie)`:''}</p>${pair?`<span class="tag">Superserie con ${pair.k}: ${esc(pair.n)}</span>`:''}${st.add?`<br><span class="tag add">+1 serie desde esta semana${st.add.cond?' · '+st.add.cond:''}</span>`:''}</div></div>
+ <dl class="fields"><div><dt>Series × reps</dt><dd>${st.n} × ${reps}</dd></div><div><dt>RIR</dt><dd>${esc(rir)}</dd></div><div><dt>Descanso</dt><dd>${esc(ex.rest)}</dd></div><div><dt>Tempo</dt><dd>${ex.t}</dd></div></dl>
+ <div class="load">${load}</div>
+ ${wuHTML(wu,ld)}
+ <div class="stub"><span class="stub-h">Series efectivas</span><div class="sets">${sets}</div></div>
+ <details><summary>Técnica y progresión</summary><p>${esc(ex.q)}</p><p>${esc(prog)}</p></details>
+ </article>`;
+}
+function renderDay(){
+ const d=DAYS[S.day],w=S.week,c=cfg(w);
+ let h='';
+ if(d.rest||(d.id=='TC'&&c.b=='b1')){
+  const msg=d.id=='TC'?'En el bloque 1 el sábado es libre. El Torso C empieza en la semana 7.':'Descanso de pesas.';
+  h=`<div class="rest"><h3>${d.w}: libre</h3><p>${msg}</p><p>${S.def?esc(CARDIO[d.id]||CARDIO.R2):'Camina tus pasos del día (8.000-10.000). Si quieres, cardio suave: no frena el músculo si es bicicleta o caminata.'}</p></div>`;
+ }else{
+  const list=EX.filter(e=>e.d==d.id);
+  const tot=list.reduce((a,e)=>a+setsFor(w,e).n,0);
+  const min=Math.round(list.reduce((a,e)=>a+setsFor(w,e).n*(e.rs+40),0)/60);
+  const nx=list.find(e=>{const n=setsFor(w,e).n;return n&&![...Array(n).keys()].every(i=>S.done[`${w}-${e.id}-${i}`])});
+  const wu=wuPlan(list,w),wum=5+Math.round(Object.values(wu).reduce((a,p)=>a+wuCount(p),0)*1.3);
+  h=`<div class="sess"><h2>${d.w} · ${d.n}</h2><small>${tot} series · ≈ ${min} min + ${wum} de calentamiento y aproximación</small></div>`+
+  (S.def?`<div class="banner" style="--bc:var(--grn)"><p><b>Cardio de hoy:</b> ${esc(CARDIO[d.id])}. Además, 8.000-10.000 pasos.</p></div>`:'')+
+  list.map(e=>exCard(e,w,wu[e.id],e===nx)).join('');
+ }
+ $('day').innerHTML=h;
+}
+function renderBars(){
+ const w=S.week,v={};MUS.forEach(m=>v[m]=0);
+ for(const e of EX){const n=setsFor(w,e).n;for(const m in e.m)v[m]+=n*e.m[m]}
+ const max=24;
+ $('bars').innerHTML=MUS.map(m=>`<div class="br"><span>${m}</span><div class="tr"><div class="fl" style="width:${Math.min(100,v[m]/max*100)}%"></div><div class="zn" style="left:${10/max*100}%"></div><div class="zn" style="left:${20/max*100}%"></div></div><b>${fmt(v[m])}</b></div>`).join('');
+ const c=cfg(w);
+ $('volnote').textContent=c.t=='b3'?'En el bloque 3 la tabla muestra la base; súmale las series de tus 1-2 músculos prioritarios (objetivo 18-22).':(c.t=='dl'?'Semana de descarga: la mitad de las series.':'Gemelos y abdomen se quedan bajos a propósito; súbelos si son una prioridad para ti.');
+}
+function renderPlan(){
+ const items=[[ '0','Antes de empezar: anota tu C8 en cada ejercicio, cuenta tus series actuales con el método fraccional y calibra el RIR llevando al fallo un ejercicio en máquina.']];
+ for(const w of [1,2,3,4,5,6,7,8,9,10,11,12,13,18])items.push([w==13?'13-17':String(w),WK[w][0]+'. '+WK[w][1]]);
+ $('plansteps').innerHTML=items.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('');
+ $('cardiosteps').innerHTML=DAYS.map(d=>`<li><b>${d.wd}</b><span>${esc(CARDIO[d.id])}</span></li>`).join('')+`<li><b>Diario</b><span>8.000-10.000 pasos.</span></li>`;
+ $('tempofx').innerHTML='<div class="grid2 ruled">'+TFX.map(([a,b])=>`<div class="box"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')+'</div>';
+}
+function render(){renderWeeks();renderDays();renderBanner();renderDay();renderBars();renderVida();$('defmode').checked=!!S.def}
+
+// temporizador
+let tEnd=0,tInt=null,actx=null;
+function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);o.start();o.stop(actx.currentTime+.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function tick(){
+ const left=Math.max(0,Math.round((tEnd-Date.now())/1000));
+ $('tclock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ if(left<=0){clearInterval(tInt);tInt=null;$('timer').classList.add('end');$('tname').textContent='¡Siguiente serie!';beep();setTimeout(()=>{if(!tInt)$('timer').classList.remove('on','end')},6000)}
+}
+function startTimer(sec,name){
+ try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}else if(actx.state=='suspended')actx.resume()}catch(e){}
+ tEnd=Date.now()+sec*1000;$('tname').textContent='Descanso · '+name;
+ const t=$('timer');t.classList.add('on');t.classList.remove('end');
+ clearInterval(tInt);tInt=setInterval(tick,250);tick();
+}
+
+document.addEventListener('click',e=>{
+ const wk=e.target.closest('.wk');if(wk){S.week=+wk.dataset.w;save();render();return}
+ const dy=e.target.closest('.dy');if(dy){S.day=+dy.dataset.i;renderDays();renderDay();return}
+ const st=e.target.closest('.set');
+ if(st){const ex=EX.find(x=>x.id==st.dataset.ex),key=`${S.week}-${ex.id}-${st.dataset.s}`;
+  S.done[key]=!S.done[key];if(!S.done[key])delete S.done[key];save();
+  if(S.done[key])startTimer(ex.rs,ex.n);
+  renderDay();
+  if(S.done[key]){const b=document.querySelector(`.set[data-ex="${ex.id}"][data-s="${st.dataset.s}"]`);if(b)b.classList.add('just')}
+  return}
+});
+$('day').addEventListener('input',e=>{
+ const i=e.target.closest('.c8');if(!i)return;
+ const v=parseFloat(String(i.value).replace(',','.'));
+ if(v>0)S.c8[i.dataset.ex]=v;else delete S.c8[i.dataset.ex];
+ save();
+ const ex=EX.find(x=>x.id==i.dataset.ex),ld=loadFor(S.week,ex,v),out=i.parentElement.querySelector('output'),hint=i.parentElement.querySelector('.hint');
+ if(ld&&out){out.textContent='≈ '+fmt(ld)+' kg'}else{const pos=i.selectionStart;renderDay();const n=$('c8-'+ex.id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
+});
+$('day').addEventListener('change',e=>{if(e.target.closest('.c8'))renderDay()});
+$('defmode').addEventListener('change',e=>{S.def=e.target.checked;save();renderBanner();renderDay()});
+$('reset').addEventListener('click',()=>{const d=DAYS[S.day];for(const k of Object.keys(S.done)){const [w,id]=k.split('-');const ex=EX.find(x=>x.id==id);if(+w==S.week&&ex&&ex.d==d.id)delete S.done[k]}save();renderDay()});
+$('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;if(!tInt){tInt=setInterval(tick,250);$('timer').classList.remove('end')}tick()});
+$('tskip').addEventListener('click',()=>{clearInterval(tInt);tInt=null;$('timer').classList.remove('on','end')});
+
+function boot(d){
+ if(d&&typeof d=='object'&&d.week)S=Object.assign(S,d);
+ if(S.day==null)S.day=todayIdx;
+ renderPlan();render();
+}
+$('peso').addEventListener('input',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));S.peso=v>=30&&v<=250?v:null;save();renderVida()});
+$('dormir').addEventListener('input',e=>{if(/^\d{2}:\d{2}/.test(e.target.value)){S.dormir=e.target.value.slice(0,5);save();renderVida()}});
+window.claude?.hot?.snapshot?.(()=>({week:S.week,day:S.day,c8:S.c8,done:S.done,def:S.def,peso:S.peso,dormir:S.dormir}));
+// Fuera de Claude (instalada en el celular) guarda la página para usarla sin señal.
+if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window.self){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>

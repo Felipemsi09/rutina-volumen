@@ -11,19 +11,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Rutina de volumen</title>
-<meta name="claude:search" content="Rutina de gimnasio de cinco días para el celular, organizada por semana y por día, con series, repeticiones, RIR, tempo, descanso y músculos trabajados en cada ejercicio. Calcula el peso de cada ejercicio a partir de tu peso de 8 repeticiones, marca las series hechas y lanza un temporizador de descanso. Incluye el plan de 18 semanas con descargas, qué hacer en los años siguientes, el volumen por músculo, el cardio de definición y una guía de comida, sueño y suplementos que calcula calorías, proteína y horarios de cafeína según tu peso y tu hora de dormir.">
+<meta name="claude:search" content="Rutina de gimnasio de cinco días para el celular, organizada por semana y por día, con series, repeticiones, RIR, tempo, descanso y músculos trabajados en cada ejercicio. Calcula el peso de cada ejercicio a partir de tu peso de 8 repeticiones, marca las series hechas y lanza un temporizador de descanso. Incluye el plan de 18 semanas con descargas, qué hacer en los años siguientes, el volumen por músculo, el cardio de definición y una guía de comida, sueño y suplementos que calcula calorías, proteína y horarios de cafeína según tu peso y tu hora de dormir. Cada ejercicio trae sus series de aproximación calculadas y la página explica por qué el orden alterna músculos opuestos. Se puede instalar en el celular y funciona sin señal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  color-scheme:dark;
- --ink0:#060607;--bg:#0b0b0d;--bg2:#0f0f12;--stock:#141417;--stock2:#1a1a1e;--stock3:#222227;
- --rule:#26262b;--rule2:#36363d;
+ --ink0:#060607;--bg:#0b0b0d;--stock:#151514;--stock2:#1b1b1a;--stock3:#232321;
+ --rule:#282826;--rule2:#383835;
  --ink:#f1eee8;--ink2:#bdb9b1;--mut:#8f8b84;
- --stamp:#ff5b3d;--stamp-d:#c43a22;
+ --stamp:#ff5b3d;
  --blue:#2f6fe8;--red:#d8352c;--yel:#f2c230;--grn:#22a35e;
- --blue-t:#93b4ff;--red-t:#ff8a80;--grn-t:#6fdca1;--yel-t:#f5d36b;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  --lift:inset 0 1px 0 rgba(255,255,255,.055),0 1px 0 rgba(0,0,0,.7),0 14px 28px -16px rgba(0,0,0,.9);
  --ease:cubic-bezier(.22,1,.36,1);
@@ -53,14 +52,14 @@ button{cursor:pointer}
 .wrap{max-width:860px;margin:0 auto}
 
 /* Cabecera: negro tinta con la barra de discos */
-header{background:linear-gradient(180deg,var(--ink0),#0a0a0c);color:var(--ink);padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:16px;border-bottom:1px solid var(--rule)}
+header{background:linear-gradient(180deg,var(--ink0),#0a0a0c);color:var(--ink);padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:14px;border-bottom:1px solid var(--rule)}
 header p{color:var(--ink2);margin:6px 0 0;font-size:15px}
-.weeks{display:flex;align-items:center;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 4px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.weeks{display:flex;align-items:center;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 4px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
 .weeks::-webkit-scrollbar{display:none}
-.wk{flex:none;scroll-snap-align:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--c);color:#fff;font:700 16px "Barlow Condensed",sans-serif;display:grid;place-items:center;position:relative;opacity:.5;filter:saturate(.7);
- box-shadow:inset 0 0 0 4px rgba(0,0,0,.28),inset 0 0 0 11px rgba(255,255,255,.07),inset 0 -2px 4px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.6)}
-.wk[data-t=dl]{color:#17140a}
-.wk[aria-pressed=true]{width:58px;height:58px;font-size:24px;opacity:1;filter:none;box-shadow:inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 15px rgba(255,255,255,.08),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 2px var(--ink0),0 0 0 4px var(--ink),0 6px 16px rgba(0,0,0,.7)}
+.wk{flex:none;scroll-snap-align:center;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c) 40%,var(--ink0));color:var(--ink);font:700 16px "Barlow Condensed",sans-serif;display:grid;place-items:center;position:relative;
+ box-shadow:inset 0 0 0 4px rgba(0,0,0,.28),inset 0 0 0 11px rgba(255,255,255,.06)}
+.wk[aria-pressed=true]{width:58px;height:58px;font-size:24px;background:var(--c);color:#fff;box-shadow:inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 15px rgba(255,255,255,.08),0 0 0 2px var(--ink0),0 0 0 4px var(--ink)}
+.wk[aria-pressed=true]:is([data-t=dl],[data-t=b3]){color:#0b0b0d}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
 @media(max-width:560px){.legend{display:grid;grid-template-columns:repeat(2,max-content)}}
@@ -73,52 +72,54 @@ nav.days .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px
 .dy b{font:700 clamp(13px,3.4vw,17px)/1.1 "Barlow Condensed",sans-serif;overflow:hidden}
 .dy[aria-pressed=true]{background:var(--ink);color:#0b0b0d}
 .dy[aria-pressed=true] span{color:#45423d}
-.dy.off b{opacity:.42}
+.dy.off b{color:var(--mut)}
+.dy[aria-pressed=true].off b{color:inherit}
 
 /* Aviso de la semana: hoja impresa */
-.banner{position:relative;background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:16px 16px 14px;margin:18px 0 8px;box-shadow:var(--lift)}
+.banner{position:relative;background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:14px 14px 12px;margin:14px 0 4px;box-shadow:var(--lift)}
 .banner h3{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.banner h3::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--bc,var(--blue));box-shadow:inset 0 0 0 3px rgba(0,0,0,.3)}
-.banner p{color:var(--ink2)}
+#wkban h3::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--bc,var(--blue));box-shadow:inset 0 0 0 3px rgba(0,0,0,.3)}
+.banner p{color:var(--ink2);font-size:15px;line-height:1.45}
 .banner p:last-child{margin:0}
 .banner .note b,.banner p b{color:var(--ink)}
 .banner .tr{background:var(--stock3)}
 .rirline{display:flex;align-items:stretch;gap:0;margin:0 0 2px;background:var(--stock2);border:1px solid var(--rule2);border-radius:8px;overflow:hidden}
 .rirline>div{flex:1 1 0;padding:8px 10px;border-left:1px solid var(--rule2)}
 .rirline>div:first-child{border-left:0}
-.rirh{display:block;margin:14px 0 6px}
+.rirh{display:block;margin:10px 0 6px}
 .rirline dt{margin:0 0 2px}
 .rirline dd{margin:0;font:700 24px/1 "Barlow Condensed",sans-serif}
 
-.sess{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:26px 0 12px}
-.sess h2{margin:0}
+.sess{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:14px 0 10px}
+.sess h2{margin:0;font-size:clamp(36px,10vw,56px);letter-spacing:-.01em;line-height:.95}
 .sess small{font-size:15px;color:var(--ink2)}
-.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin:6px 0 10px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:2px 0 0}
+.dayend{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.linksh{display:block;margin:22px 0 8px}
 .tog{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:600;cursor:pointer}
 .tog input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:48px;height:28px;border-radius:14px;background:var(--stock3);box-shadow:inset 0 0 0 1px var(--rule2);position:relative;cursor:pointer}
 .tog input::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink2);box-shadow:0 1px 3px rgba(0,0,0,.5)}
-.tog input:checked{background:var(--stamp);box-shadow:none}
-.tog input:checked::before{transform:translateX(20px);background:#fff}
+.tog input:checked{background:var(--ink);box-shadow:none}
+.tog input:checked::before{transform:translateX(20px);background:#0b0b0d}
 .ghost{background:none;border:0;padding:0 4px;min-height:44px;color:var(--mut);font-size:15px;text-decoration:underline;text-decoration-color:var(--rule2);text-underline-offset:5px}
 .links{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;padding:2px 40px 8px 0;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .links::-webkit-scrollbar{display:none}
-.links a{flex:none;color:var(--ink2);text-decoration:none;background:var(--stock);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+.links a{flex:none;color:var(--ink2);text-decoration:none;background:var(--stock);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
 @media(min-width:760px){.links{flex-wrap:wrap;padding-right:0;-webkit-mask-image:none;mask-image:none}}
 
 /* Tarjeta de intento */
 .ex{position:relative;background-color:var(--stock);background-image:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 120px),var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:16px 16px 6px;margin:14px 0;box-shadow:var(--lift)}
-.ex.ss{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule2))}
 .ex.now{border-color:color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:var(--lift),0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
 .ex.done{opacity:.55}
 .eh{display:flex;gap:12px;align-items:flex-start}
 .k{flex:none;width:42px;height:42px;border-radius:50%;background:var(--stock2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule2);display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif}
-.ex.ss .k{background:color-mix(in srgb,var(--blue) 30%,var(--stock2));box-shadow:inset 0 0 0 1px var(--blue)}
 .ex.now .k{background:var(--ink);color:#0b0b0d;box-shadow:none}
 .ex.done .k{background:none;color:var(--stamp);box-shadow:inset 0 0 0 2px var(--stamp)}
 .eh h3{margin-bottom:4px;font-size:24px}
 .mus{font-size:15px;color:var(--ink2);margin:0}
 .mus b{color:var(--ink);font-weight:600}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue-t);margin-top:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ink);border:1px dashed var(--rule2);border-radius:4px;padding:2px 7px;margin-top:6px}
+.tag.add{border:0}
 .tag.add{color:#0b0b0d;background:var(--ink);border-radius:4px;padding:2px 7px;margin-top:6px}
 .fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 12px;border:1px solid var(--rule2);border-radius:8px;overflow:hidden;background:var(--stock2)}
 .fields>div{padding:8px 8px 9px;border-left:1px solid var(--rule2);display:grid;align-content:space-between;gap:4px}
@@ -137,8 +138,9 @@ nav.days .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px
 .wu-0 .wu-n{font-size:14px}
 .stub{position:relative;margin:0 -16px;padding:16px 16px 12px;border-top:2px dashed var(--rule2)}
 .stub::before,.stub::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule2)}
-.stub::before{left:-10px}.stub::after{right:-10px}
-.stub-h{display:block;margin-bottom:8px}
+.stub::before{left:-10px;clip-path:inset(0 0 0 50%)}.stub::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.stub-h{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ser{font-variant-numeric:tabular-nums;color:var(--mut)}
 .sets{display:flex;flex-wrap:wrap;gap:8px}
 .set{position:relative;flex:1 1 0;max-width:136px;min-width:62px;min-height:56px;border-radius:8px;border:1px solid var(--rule2);background:var(--bg);color:var(--ink);font:700 21px/1 "Barlow Condensed",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px}
 .set[aria-pressed=true]{color:var(--stamp);border-color:color-mix(in srgb,var(--stamp) 60%,transparent);background:color-mix(in srgb,var(--stamp) 9%,var(--bg))}
@@ -161,7 +163,7 @@ section>p b{color:var(--ink)}
 .bars{display:grid;gap:9px}
 .br{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .br .tr{height:12px;background:var(--stock2);border-radius:3px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px var(--rule)}
-.br .fl{height:100%;background:var(--stamp);border-radius:3px}
+.br .fl{height:100%;background:var(--ink2);border-radius:3px}
 .br .zn{position:absolute;top:0;bottom:0;border-left:1px dashed var(--ink2);opacity:.55}
 .br b{text-align:right;font:700 19px "Barlow Condensed",sans-serif;white-space:nowrap;min-width:2.4em}
 .note{font-size:14px;color:var(--mut);margin-top:10px}
@@ -172,7 +174,7 @@ section>p b{color:var(--ink)}
 .tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0;border:1px solid var(--rule2);border-radius:8px;overflow:hidden;background:var(--stock)}
 .tempo div{padding:12px 10px;text-align:center;border-left:1px solid var(--rule2)}
 .tempo div:first-child{border-left:0}
-.tempo b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--stamp);margin-bottom:4px}
+.tempo b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:4px}
 .tempo span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .box{background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule);border-radius:10px;padding:16px;box-shadow:var(--lift)}
@@ -191,9 +193,11 @@ section>p b{color:var(--ink)}
 .vin input{font:700 20px "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--rule2);background:var(--stock);min-height:46px;width:160px;color:var(--ink)}
 h3.sh{font-size:28px;margin:40px 0 12px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.fase{background-color:color-mix(in srgb,var(--fc) 7%,var(--stock));background-image:var(--grain);border:1px solid color-mix(in srgb,var(--fc) 45%,var(--rule2));border-radius:10px;padding:16px;box-shadow:var(--lift)}
+.fase{background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:16px;box-shadow:var(--lift)}
 .fase h3{display:flex;align-items:center;gap:10px}
-.fase h3::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--fc);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+.fase.on{border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.fase.on h3{background:var(--ink);color:#0b0b0d;margin:-16px -16px 0;padding:12px 16px;border-radius:9px 9px 0 0;justify-content:space-between}
+.fase.on h3 small{font:600 11px/1.2 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#45423d}
 .fase .kc{display:block;font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:8px 0 2px}
 .fase dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:15px;padding-top:12px;border-top:1px solid var(--rule2)}
 .fase dt{color:var(--mut)}.fase dd{margin:0;font-weight:600}
@@ -263,10 +267,11 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
   <div class="banner" id="wkban"></div>
   <div class="tools">
    <label class="tog"><input type="checkbox" id="defmode" role="switch"> Estoy en definición (déficit)</label>
-   <button class="ghost" id="reset" type="button">Desmarcar series de hoy</button>
   </div>
-  <nav class="links" aria-label="Secciones"><a href="#day">Rutina de hoy</a><a href="#volumen">Series por músculo</a><a href="#leer">RIR y pesos</a><a href="#tempo">Tempo</a><a href="#orden">Orden y calentamiento</a><a href="#plan">Plan de 18 semanas</a><a href="#despues">Después</a><a href="#vida">Comida, sueño y suplementos</a></nav>
   <div id="day"></div>
+  <div class="dayend"><button class="ghost" id="reset" type="button">Desmarcar series de hoy</button></div>
+  <span class="lbl linksh">Más en esta página</span>
+  <nav class="links" aria-label="Secciones"><a href="#volumen">Series por músculo</a><a href="#leer">RIR y pesos</a><a href="#tempo">Tempo</a><a href="#orden">Orden y calentamiento</a><a href="#plan">Plan de 18 semanas</a><a href="#despues">Después</a><a href="#vida">Comida, sueño y suplementos</a></nav>
 
   <section id="volumen">
    <h2>Series semanales por músculo</h2>
@@ -277,7 +282,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
 
   <section id="leer">
    <h2>Cómo leer cada ejercicio</h2>
-   <div class="grid2">
+   <div class="grid2 ruled">
     <div class="box">
      <h3>RIR: repeticiones en reserva</h3>
      <p>Las repeticiones que todavía podrías hacer con buena técnica al terminar la serie. RIR 0 = fallo (no sale ni una más). RIR 2 = te quedaban dos.</p>
@@ -346,7 +351,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
 
   <section id="senales">
    <h2>Cuándo subir series y cuándo frenar</h2>
-   <div class="grid2">
+   <div class="grid2 ruled">
     <div class="box"><h3>Sube series solo si</h3><ul><li>Tus repeticiones con el mismo peso y RIR se mantienen o suben.</li><li>Llegas recuperado a cada sesión (nota 4-5 de 5).</li><li>No estás en déficit calórico.</li></ul></div>
     <div class="box"><h3>Bajan las repeticiones</h3><ul><li>Dos sesiones seguidas con menos reps al mismo peso y RIR: sube el RIR en 1.</li><li>Si sigue cayendo, quita 1-2 series de ese músculo la semana siguiente.</li></ul></div>
     <div class="box"><h3>No te recuperas o duele</h3><ul><li>Agujetas que siguen al volver a entrenar el músculo, o dolor en una articulación: no añadas series y cambia a una variante menos exigente.</li></ul></div>
@@ -392,7 +397,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
    <h3 class="sh">Comida según la fase</h3>
    <div class="grid3" id="fases"></div>
    <p class="note">Las calorías por kilo son un punto de partida. Tu número real sale de pesarte en ayunas cada mañana 2-3 semanas: si la media semanal no se mueve, esas son tus calorías de mantenimiento. Ajusta en pasos de 100-200 kcal. Si hoy te sobra grasa abdominal, empieza por definición o mantenimiento durante el bloque 1.</p>
-   <div class="grid2" style="margin-top:14px">
+   <div class="grid2 ruled" style="margin-top:14px">
     <div class="box"><h3>Proteína: el número fijo</h3><ul><li>Al menos 4 tomas de 30-45 g repartidas en el día.</li><li>La «ventana anabólica» de 30-60 min es un mito: manda el total del día (Schoenfeld 2013).</li><li>Proteína antes de dormir (skyr, queso fresco batido o caseína, 25-30 g) solo si te falta para el total.</li><li>Vegetal o animal da parecido si llegas a la cantidad.</li></ul></div>
     <div class="box"><h3>La comida antes de entrenar</h3><ul><li>1-3 h antes: 25-40 g de proteína y 80-120 g de carbohidrato, con poca grasa. Ejemplo: arroz con pollo, o yogur griego con plátano y pan integral.</li><li>Si solo tienes 30-60 min: batido de proteína con un plátano.</li><li>Después: 30-45 g de proteína en 1-2 h si la comida anterior fue hace más de 4-5 h.</li></ul></div>
     <div class="box"><h3>«Dieta balanceada» en números</h3><ul><li>Fibra: 35-40 g al día (legumbre 3-4 veces por semana, integrales, fruta entera).</li><li>Frutas y verduras: 500-800 g al día.</li><li>Grasa: nunca por debajo del 20 % de las calorías: las dietas muy bajas en grasa bajan la testosterona ~10-15 %.</li><li>Ultraprocesados como excepción: con ellos se comieron ~500 kcal más al día sin notarlo (Hall 2019).</li><li>Agua: orina pálida; 400-550 ml 2-4 h antes de entrenar.</li></ul></div>
@@ -400,20 +405,20 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
    </div>
 
    <h3 class="sh">Sueño y recuperación</h3>
-   <div class="banner" style="--bc:var(--red)">
+   <div class="banner">
     <h3>Dormir 5,5 horas no es mejor que 8,5: es peor</h3>
     <p>En Nedeltcheva 2010, 10 personas hicieron la misma dieta (~1.450 kcal) dos veces, 14 días cada vez, cambiando solo el tiempo en cama. Perdieron el mismo peso en la báscula (~3 kg), pero no lo mismo:</p>
     <div class="bars" style="margin:10px 0">
-     <div class="br"><span>Grasa, 8,5 h</span><div class="tr"><div class="fl" style="width:58%;background:var(--grn)"></div></div><b>1,4 kg</b></div>
-     <div class="br"><span>Grasa, 5,5 h</span><div class="tr"><div class="fl" style="width:25%;background:var(--grn)"></div></div><b>0,6 kg</b></div>
-     <div class="br"><span>Masa magra, 8,5 h</span><div class="tr"><div class="fl" style="width:63%"></div></div><b>1,5 kg</b></div>
-     <div class="br"><span>Masa magra, 5,5 h</span><div class="tr"><div class="fl" style="width:100%"></div></div><b>2,4 kg</b></div>
+     <div class="br"><span>Grasa, 8,5 h</span><div class="tr"><div class="fl" style="width:58%;background:var(--ink)"></div></div><b>1,4 kg</b></div>
+     <div class="br"><span>Grasa, 5,5 h</span><div class="tr"><div class="fl" style="width:25%;background:var(--ink)"></div></div><b>0,6 kg</b></div>
+     <div class="br"><span>Masa magra, 8,5 h</span><div class="tr"><div class="fl" style="width:63%;background:var(--mut)"></div></div><b>1,5 kg</b></div>
+     <div class="br"><span>Masa magra, 5,5 h</span><div class="tr"><div class="fl" style="width:100%;background:var(--mut)"></div></div><b>2,4 kg</b></div>
     </div>
     <p>Durmiendo poco perdieron un 55 % menos de grasa y un 60 % más de masa magra, y tuvieron más hambre. Es un estudio pequeño y sin pesas, pero Wang 2018 encontró lo mismo.</p>
    </div>
    <p>Tu día tipo según tu hora de dormir:</p>
    <ol class="steps" id="diatipo"></ol>
-   <div class="grid2" style="margin-top:14px">
+   <div class="grid2 ruled" style="margin-top:14px">
     <div class="box"><h3>Cuánto y cómo dormir</h3><ul><li>7,5-9 h de sueño real: 8-9 h en cama (8,5 h en cama dieron solo 7 h 25 min de sueño).</li><li>Misma hora de levantarte todos los días, ±30 min también el fin de semana: la regularidad se asoció con 20-48 % menos mortalidad (Windred 2024).</li><li>Siesta de 20-30 min entre 13:00 y 16:00 si dormiste poco, al menos 30 min antes de entrenar. No sustituye la noche.</li><li>Dormitorio fresco, oscuro y en silencio. Insomnio de más de 3 meses: terapia cognitivo-conductual (TCC-I), no somníferos por tu cuenta.</li></ul></div>
     <div class="box"><h3>Lo que frena el músculo</h3><ul><li>Una noche sin dormir bajó un 18 % la construcción de proteína muscular (Lamon 2021).</li><li>Dormir poco hace comer ~385 kcal más al día (Al Khatib 2017).</li><li>Baño de hielo después de entrenar: el crecimiento fue 0,36 sin agua fría y 0,14 con ella (Piñero 2024). Evítalo en fases de ganancia.</li><li>Ibuprofeno a diario (1.200 mg) frenó el crecimiento en 8 semanas (Lilja 2023). Uno puntual por una lesión no es problema.</li></ul></div>
     <div class="box"><h3>Fuera del gym</h3><ul><li>8.000-10.000 pasos al día: el beneficio de salud se estabiliza ahí (Paluch 2022).</li><li>Levántate de la silla cada 30-60 min.</li><li>Fumar baja ~37 % la construcción de músculo.</li><li>El estrés alto se asoció con menos ganancia de fuerza y recuperación más lenta.</li></ul></div>
@@ -421,7 +426,7 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
    </div>
 
    <h3 class="sh">Antes de entrenar y suplementos</h3>
-   <div class="grid2">
+   <div class="grid2 ruled">
     <div class="box"><h3>Qué tomar antes de entrenar</h3><ol><li><b>Café o pastilla de cafeína</b>: rinden igual (Hodgson 2013). <span id="cafdosis"></span></li><li><b>Pre-entreno comercial</b>: solo si tiene sello Informed Sport o NSF Certified for Sport, muestra la dosis de cada ingrediente y trae ≤300 mg de cafeína. De media traen ~250 mg, varios ingredientes por debajo de la dosis útil, y el 54 % de usuarios reporta efectos secundarios.</li><li><b>Bebida energética</b>, la peor: con la misma cafeína alargó más el intervalo QT del corazón y subió más la presión que la cafeína sola (Fletcher 2017), y suma azúcar.</li></ol><p class="note">Sin estimulantes: citrulina 6-8 g, 40-60 min antes (+6 % de repeticiones, efecto pequeño).</p></div>
     <div class="box"><h3>Lo que sí vale la pena</h3><ol><li><b>Creatina monohidrato 3-5 g al día</b>, a cualquier hora, sin fase de carga: +1,1 kg de masa magra de media (+1,46 kg en hombres). No daña el riñón en personas sanas; un ensayo de 2025 no vio cambios en el pelo.</li><li><b>Proteína en polvo</b> solo para completar tu proteína del día. Mejor suero certificado: más de 2/3 de 23 productos superaron el umbral de plomo de Consumer Reports.</li><li><b>Cafeína</b>, opcional.</li><li><b>Vitamina D, hierro, zinc, magnesio</b> solo si un análisis muestra déficit.</li><li><b>Omega-3</b>: mejor pescado azul 2 veces por semana.</li></ol></div>
     <div class="box"><h3>No gastes en esto</h3><ul><li>BCAA, HMB, glutamina, tirosina: sin efecto si comes proteína suficiente.</li><li>Beta-alanina y bicarbonato: sirven para esfuerzos de 1-4 min, no para series de 20-60 s.</li><li>Ashwagandha: subida pequeña de testosterona y 25 casos de daño hepático; prohibida en Dinamarca desde 2023.</li><li>«Potenciadores de testosterona» y quemagrasas (sinefrina, yohimbina): sin beneficio claro y con riesgos.</li></ul></div>
@@ -578,7 +583,7 @@ function renderVida(){
   ['Volumen lento','var(--red)',`≈ ${r50(mt+150)}-${r50(mt+300)} kcal`,'mantenimiento +150-300 kcal',`+${fmt(W*.0025)} a +${fmt(W*.005)} kg por semana`,[1.6,2.2],[0.8,1.0],`el resto (≈ ${r(4*W)}-${r(5*W)} g)`],
   ['Definición','var(--grn)',`≈ ${r50(mt-600)}-${r50(mt-400)} kcal`,'mantenimiento −400-600 kcal',`−${fmt(W*.005)} a −${fmt(W*.007)} kg por semana`,[2.2,2.4],[0.6,0.7],`el resto (≈ ${r(2.5*W)}-${r(3*W)} g), sobre todo alrededor del entrenamiento`]
  ];
- $('fases').innerHTML=F.map(f=>`<div class="fase" style="--fc:${f[1]}"><h3>${f[0]}</h3><span class="kc">${f[2]}</span><small>${f[3]}</small><dl><dt>Ritmo</dt><dd>${f[4]}</dd><dt>Proteína</dt><dd>${r(W*f[5][0])}-${r(W*f[5][1])} g</dd><dt>Grasa</dt><dd>${r(W*f[6][0])}-${r(W*f[6][1])} g</dd><dt>Carbohidratos</dt><dd>${f[7]}</dd></dl></div>`).join('');
+ $('fases').innerHTML=F.map(f=>{const on=S.def&&f[0]=='Definición';return `<div class="fase${on?' on':''}"><h3>${f[0]}${on?'<small>Tu fase ahora</small>':''}</h3><span class="kc">${f[2]}</span><small>${f[3]}</small><dl><dt>Ritmo</dt><dd>${f[4]}</dd><dt>Proteína</dt><dd>${r(W*f[5][0])}-${r(W*f[5][1])} g</dd><dt>Grasa</dt><dd>${r(W*f[6][0])}-${r(W*f[6][1])} g</dd><dt>Carbohidratos</dt><dd>${f[7]}</dd></dl></div>`}).join('');
  const d=S.dormir||'23:00',lo=Math.round(W*2/10)*10,hi=Math.min(200,Math.round(W*2.5/10)*10),top=Math.round(W*3/10)*10;
  $('cafdosis').textContent=`Para ti: ${lo}-${hi} mg, 45-60 min antes (≈2-2,5 mg/kg). Hasta ~${top} mg solo en sesiones clave. Máximo 400 mg al día sumando todo, y solo antes de las ${hm(d,-780)} (13 h antes de dormir). Un café filtrado trae ~100 mg.`;
  const T=[
@@ -663,7 +668,7 @@ function exCard(ex,w,wu,now){
  <dl class="fields"><div><dt>Series × reps</dt><dd>${st.n} × ${reps}</dd></div><div><dt>RIR</dt><dd>${esc(rir)}</dd></div><div><dt>Descanso</dt><dd>${esc(ex.rest)}</dd></div><div><dt>Tempo</dt><dd>${ex.t}</dd></div></dl>
  <div class="load">${load}</div>
  ${wuHTML(wu,ld)}
- <div class="stub"><span class="stub-h">Series efectivas</span><div class="sets">${sets}</div></div>
+ <div class="stub"><span class="stub-h"><span>Series efectivas</span><span class="ser">Sem ${w} · Ej. ${ex.k}</span></span><div class="sets">${sets}</div></div>
  <details><summary>Técnica y progresión</summary><p>${esc(ex.q)}</p><p>${esc(prog)}</p></details>
  </article>`;
 }
@@ -680,7 +685,7 @@ function renderDay(){
   const nx=list.find(e=>{const n=setsFor(w,e).n;return n&&![...Array(n).keys()].every(i=>S.done[`${w}-${e.id}-${i}`])});
   const wu=wuPlan(list,w),wum=5+Math.round(Object.values(wu).reduce((a,p)=>a+wuCount(p),0)*1.3);
   h=`<div class="sess"><h2>${d.w} · ${d.n}</h2><small>${tot} series · ≈ ${min} min + ${wum} de calentamiento y aproximación</small></div>`+
-  (S.def?`<div class="banner" style="--bc:var(--grn)"><p><b>Cardio de hoy:</b> ${esc(CARDIO[d.id])}. Además, 8.000-10.000 pasos.</p></div>`:'')+
+  (S.def?`<div class="banner"><p><b>Cardio de hoy:</b> ${esc(CARDIO[d.id])}. Además, 8.000-10.000 pasos.</p></div>`:'')+
   list.map(e=>exCard(e,w,wu[e.id],e===nx)).join('');
  }
  $('day').innerHTML=h;
@@ -737,7 +742,7 @@ $('day').addEventListener('input',e=>{
  if(ld&&out){out.textContent='≈ '+fmt(ld)+' kg'}else{const pos=i.selectionStart;renderDay();const n=$('c8-'+ex.id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
 });
 $('day').addEventListener('change',e=>{if(e.target.closest('.c8'))renderDay()});
-$('defmode').addEventListener('change',e=>{S.def=e.target.checked;save();renderBanner();renderDay()});
+$('defmode').addEventListener('change',e=>{S.def=e.target.checked;save();renderBanner();renderDay();renderVida()});
 $('reset').addEventListener('click',()=>{const d=DAYS[S.day];for(const k of Object.keys(S.done)){const [w,id]=k.split('-');const ex=EX.find(x=>x.id==id);if(+w==S.week&&ex&&ex.d==d.id)delete S.done[k]}save();renderDay()});
 $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;if(!tInt){tInt=setInterval(tick,250);$('timer').classList.remove('end')}tick()});
 $('tskip').addEventListener('click',()=>{clearInterval(tInt);tInt=null;$('timer').classList.remove('on','end')});
@@ -751,7 +756,7 @@ $('peso').addEventListener('input',e=>{const v=parseFloat(String(e.target.value)
 $('dormir').addEventListener('input',e=>{if(/^\d{2}:\d{2}/.test(e.target.value)){S.dormir=e.target.value.slice(0,5);save();renderVida()}});
 window.claude?.hot?.snapshot?.(()=>({week:S.week,day:S.day,c8:S.c8,done:S.done,def:S.def,peso:S.peso,dormir:S.dormir}));
 // Fuera de Claude (instalada en el celular) guarda la página para usarla sin señal.
-if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window.self){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}}
+if('serviceWorker' in navigator&&(location.protocol=='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))&&window.top===window.self){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }
 </script>

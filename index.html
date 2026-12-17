@@ -21,8 +21,8 @@
  --ink0:#060607;--bg:#0b0b0d;--stock:#151514;--stock2:#1b1b1a;--stock3:#232321;
  --rule:#282826;--rule2:#383835;
  --ink:#f1eee8;--ink2:#bdb9b1;--mut:#8f8b84;
- --stamp:#ff5b3d;
- --blue:#2f6fe8;--red:#d8352c;--yel:#f2c230;--grn:#22a35e;
+ --stamp:#ffffff;
+ --g1:#f1eee8;--g2:#a29e97;--g3:#5f5c57;--g4:#2c2b29;
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  --lift:inset 0 1px 0 rgba(255,255,255,.055),0 1px 0 rgba(0,0,0,.7),0 14px 28px -16px rgba(0,0,0,.9);
  --ease:cubic-bezier(.22,1,.36,1);
@@ -30,7 +30,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior-y:none;scrollbar-color:var(--rule2) var(--bg);background:var(--bg)}
-::selection{background:color-mix(in srgb,var(--stamp) 40%,transparent);color:#fff}
+::selection{background:var(--ink);color:#0b0b0d}
 ::placeholder{color:var(--mut);opacity:1}
 button,a,summary,label{touch-action:manipulation}
 button,summary,.links a{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -52,14 +52,20 @@ button{cursor:pointer}
 .wrap{max-width:860px;margin:0 auto}
 
 /* Cabecera: negro tinta con la barra de discos */
-header{background:linear-gradient(180deg,var(--ink0),#0a0a0c);color:var(--ink);padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:14px;border-bottom:1px solid var(--rule)}
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--ink0),#0a0a0c);color:var(--ink);padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:14px;border-bottom:1px solid var(--rule)}
 header p{color:var(--ink2);margin:6px 0 0;font-size:15px}
+header .wrap{position:relative}
+.deco-bat{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(10px,3vw);width:clamp(120px,34vw,220px);color:var(--ink);opacity:.07;pointer-events:none}
+.deco-web{position:absolute;bottom:-1px;left:0;width:140px;color:var(--ink);opacity:.05;pointer-events:none;transform:scale(-1,-1)}
 .weeks{display:flex;align-items:center;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 4px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
 .weeks::-webkit-scrollbar{display:none}
 .wk{flex:none;scroll-snap-align:center;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c) 40%,var(--ink0));color:var(--ink);font:700 16px "Barlow Condensed",sans-serif;display:grid;place-items:center;position:relative;
  box-shadow:inset 0 0 0 4px rgba(0,0,0,.28),inset 0 0 0 11px rgba(255,255,255,.06)}
 .wk[aria-pressed=true]{width:58px;height:58px;font-size:24px;background:var(--c);color:#fff;box-shadow:inset 0 0 0 5px rgba(0,0,0,.28),inset 0 0 0 15px rgba(255,255,255,.08),0 0 0 2px var(--ink0),0 0 0 4px var(--ink)}
-.wk[aria-pressed=true]:is([data-t=dl],[data-t=b3]){color:#0b0b0d}
+.wk[aria-pressed=true]:is([data-t=b1],[data-t=b2]){color:#0b0b0d}
+.wk[data-t=dl]{outline:1px dashed var(--ink2);outline-offset:-6px}
+.wk[data-t=b1]:not([aria-pressed=true]){background:#5b5955}
+.legend i.dl{box-shadow:inset 0 0 0 1px var(--ink2)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
 @media(max-width:560px){.legend{display:grid;grid-template-columns:repeat(2,max-content)}}
@@ -78,7 +84,7 @@ nav.days .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px
 /* Aviso de la semana: hoja impresa */
 .banner{position:relative;background-color:var(--stock);background-image:var(--grain);border:1px solid var(--rule2);border-radius:10px;padding:14px 14px 12px;margin:14px 0 4px;box-shadow:var(--lift)}
 .banner h3{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-#wkban h3::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--bc,var(--blue));box-shadow:inset 0 0 0 3px rgba(0,0,0,.3)}
+#wkban h3::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--bc,var(--ink2));box-shadow:inset 0 0 0 3px rgba(0,0,0,.3)}
 .banner p{color:var(--ink2);font-size:15px;line-height:1.45}
 .banner p:last-child{margin:0}
 .banner .note b,.banner p b{color:var(--ink)}
@@ -131,6 +137,7 @@ nav.days .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px
 .load input{width:96px;font:700 20px "Barlow Condensed",sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--rule2);background:var(--bg);min-height:46px;color:var(--ink)}
 .load output{font:700 28px/1 "Barlow Condensed",sans-serif;color:var(--stamp)}
 .load .hint{font-size:14px;color:var(--mut);flex:1 1 100%}
+.ldout{display:contents}
 .wu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}
 .wu-h{flex:1 1 100%}
 .wu-s{font:700 17px/1 "Barlow Condensed",sans-serif;border:1px dashed var(--rule2);border-radius:6px;padding:7px 10px;color:var(--ink)}
@@ -142,8 +149,8 @@ nav.days .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px
 .stub-h{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
 .ser{font-variant-numeric:tabular-nums;color:var(--mut)}
 .sets{display:flex;flex-wrap:wrap;gap:8px}
-.set{position:relative;flex:1 1 0;max-width:136px;min-width:62px;min-height:56px;border-radius:8px;border:1px solid var(--rule2);background:var(--bg);color:var(--ink);font:700 21px/1 "Barlow Condensed",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px}
-.set[aria-pressed=true]{color:var(--stamp);border-color:color-mix(in srgb,var(--stamp) 60%,transparent);background:color-mix(in srgb,var(--stamp) 9%,var(--bg))}
+.set{position:relative;flex:1 1 0;max-width:136px;min-width:62px;min-height:56px;border-radius:8px;border:1px solid var(--rule2);background:var(--bg);color:var(--ink2);font:700 21px/1 "Barlow Condensed",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.set[aria-pressed=true]{color:#fff;border-color:color-mix(in srgb,#fff 70%,transparent);background:color-mix(in srgb,#fff 12%,var(--bg))}
 .set[aria-pressed=true]::after{content:"";width:7px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .set[aria-pressed=true]::before{content:"";position:absolute;inset:5px;border:2px solid color-mix(in srgb,var(--stamp) 55%,transparent);border-radius:50%/40%;transform:rotate(-6deg);pointer-events:none}
 details{margin:4px -16px 0;padding:0 16px;border-top:1px solid var(--rule)}
@@ -214,6 +221,29 @@ h3.sh{font-size:28px;margin:40px 0 12px}
 #timer.end button{background:#0b0b0d;color:var(--ink);border-color:#0b0b0d}
 footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid var(--rule);margin-top:48px}
 
+
+/* Pantalla de inicio */
+#hola{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px));
+ background-color:var(--ink0);background-image:radial-gradient(80% 55% at 50% 38%,#1c1b1a 0,rgba(6,6,7,0) 100%),var(--grain);overflow:hidden}
+#hola .in{position:relative;text-align:center;max-width:440px;display:grid;justify-items:center;gap:12px}
+#hola .emb{width:min(64vw,280px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule2);box-shadow:inset 0 0 0 10px var(--stock),inset 0 0 0 11px var(--rule2),0 30px 60px -30px #000;background:radial-gradient(circle at 50% 40%,#1d1d1c,#0d0d0c 70%)}
+#hola .emb svg{width:72%;color:var(--ink)}
+#hola .hi{font:700 clamp(54px,15vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin-top:18px}
+#hola .today{font-size:17px;color:var(--ink2);margin:0}
+#hola .today b{color:var(--ink)}
+#hola .go{margin-top:22px;min-height:56px;padding:0 40px;border-radius:999px;border:0;background:var(--ink);color:#0b0b0d;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#hola .web{position:absolute;top:0;right:0;width:min(60vw,320px);color:var(--ink);opacity:.06;pointer-events:none}
+#hola .web.b{top:auto;right:auto;bottom:0;left:0;transform:scale(-1,-1)}
+#hola.out{opacity:0;visibility:hidden;pointer-events:none}
+body.locked{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+ #hola{transition:opacity .4s var(--ease),visibility 0s linear .4s}
+ #hola .in>*{animation:rise .6s var(--ease) both}
+ #hola .in>:nth-child(2){animation-delay:.08s}#hola .in>:nth-child(3){animation-delay:.14s}#hola .in>:nth-child(4){animation-delay:.2s}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ #hola .go:active{transform:scale(.96)}
+}
+
 /* Estados de interacción */
 @media (hover:hover) and (pointer:fine){
  .dy:not([aria-pressed=true]):hover,.links a:hover{background:var(--stock2);color:var(--ink)}
@@ -241,8 +271,20 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
 }
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="hola" role="dialog" aria-modal="true" aria-labelledby="hola-t">
+ <svg class="web" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
+ <svg class="web b" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
+ <div class="in">
+  <div class="emb"><svg class="" viewBox="0 0 200 90" aria-hidden="true"><path fill="currentColor" d="M100 26 L96 11 L93 22 Q86 25 79 20 Q60 6 30 10 Q10 14 0 34 Q14 30 24 37 Q30 47 41 45 Q49 55 61 51 Q71 61 85 57 Q93 71 100 86 Q107 71 115 57 Q129 61 139 51 Q151 55 159 45 Q170 47 176 37 Q186 30 200 34 Q190 14 170 10 Q140 6 121 20 Q114 25 107 22 L104 11 Z"/></svg></div>
+  <p class="hi" id="hola-t">Hola Felipe</p>
+  <p class="today" id="hola-d"></p>
+  <button class="go" type="button" id="hola-go">Entrar</button>
+ </div>
+</div>
 <header class="pad">
+ <svg class="deco-bat" viewBox="0 0 200 90" aria-hidden="true"><path fill="currentColor" d="M100 26 L96 11 L93 22 Q86 25 79 20 Q60 6 30 10 Q10 14 0 34 Q14 30 24 37 Q30 47 41 45 Q49 55 61 51 Q71 61 85 57 Q93 71 100 86 Q107 71 115 57 Q129 61 139 51 Q151 55 159 45 Q170 47 176 37 Q186 30 200 34 Q190 14 170 10 Q140 6 121 20 Q114 25 107 22 L104 11 Z"/></svg>
+ <svg class="deco-web" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><line x1="200" y1="0" x2="-15.0" y2="0.0"/><line x1="200" y1="0" x2="2.1" y2="84.0"/><line x1="200" y1="0" x2="48.0" y2="152.0"/><line x1="200" y1="0" x2="116.0" y2="197.9"/><line x1="200" y1="0" x2="200.0" y2="215.0"/><path d="M154.0 0.0 Q162.0 7.7 157.7 18.0 Q167.8 21.7 167.5 32.5 Q178.3 32.2 182.0 42.3 Q192.3 38.0 200.0 46.0"/><path d="M108.0 0.0 Q124.0 15.5 115.3 35.9 Q135.6 43.4 134.9 65.1 Q156.6 64.4 164.1 84.7 Q184.5 76.0 200.0 92.0"/><path d="M60.0 0.0 Q84.4 23.5 71.1 54.7 Q102.0 66.1 101.0 99.0 Q133.9 98.0 145.3 128.9 Q176.5 115.6 200.0 140.0"/><path d="M10.0 0.0 Q43.1 31.9 25.1 74.2 Q67.0 89.7 65.6 134.4 Q110.3 133.0 125.8 174.9 Q168.1 156.9 200.0 190.0"/></g></svg>
  <div class="wrap">
   <div class="top">
    <div>
@@ -252,10 +294,10 @@ footer{padding-block:34px;color:var(--mut);font-size:14px;border-top:1px solid v
   </div>
   <div class="weeks" id="weeks" aria-label="Semana del plan"></div>
   <div class="legend">
-   <span><i style="--c:#2f6fe8"></i>Bloque 1 (4 días)</span>
-   <span><i style="--c:#d8352c"></i>Bloque 2 (5 días)</span>
-   <span><i style="--c:#22a35e"></i>Bloque 3 opcional</span>
-   <span><i style="--c:#f2c230"></i>Descarga</span>
+   <span><i style="--c:#f1eee8"></i>Bloque 1 (4 días)</span>
+   <span><i style="--c:#a29e97"></i>Bloque 2 (5 días)</span>
+   <span><i style="--c:#5f5c57"></i>Bloque 3 opcional</span>
+   <span><i class="dl" style="--c:#2c2b29"></i>Descarga</span>
   </div>
  </div>
 </header>
@@ -535,7 +577,7 @@ const TFX=[
  ['Excéntrica y concéntrica cuentan las dos','Entrenar solo la bajada dio 10,0 % de crecimiento frente a 6,8 % solo la subida, diferencia no significativa (Schoenfeld 2017). La sobrecarga excéntrica mejora algo la fuerza, no claramente el músculo.'],
  ['El tiempo bajo tensión no es la clave','Duplicar el tiempo bajo tensión no dio más músculo (Lacerda 2021: 2 s frente a 6 s; Kojic 2025). Lo que manda es llegar cerca del fallo con buen recorrido.']
 ];
-const TYPE={b1:['Bloque 1','#2f6fe8'],dl:['Descarga','#f2c230'],b2:['Bloque 2','#d8352c'],b3:['Bloque 3','#22a35e']};
+const TYPE={b1:['Bloque 1','#f1eee8'],dl:['Descarga','#2c2b29'],b2:['Bloque 2','#a29e97'],b3:['Bloque 3','#5f5c57']};
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -649,6 +691,7 @@ function wuHTML(p,ld){
  const kg=x=>fmt(Math.max(2.5,Math.round(ld*x/2.5)*2.5));
  return `<div class="wu">${h}${p.map(([r,x])=>`<span class="wu-s">${r} × ${ld?kg(x)+' kg':Math.round(x*100)+' %'}</span>`).join('')}<span class="wu-n">${ld?'':'del peso de trabajo. '}No cuentan como series, lejos del fallo, 60-90 s entre ellas.</span></div>`;
 }
+function ldOut(w,ex,ld){const c=cfg(w),rir=rirFor(w,ex);return ld?`<output>≈ ${fmt(ld)} kg</output><span class="hint">${c.t=='dl'?'mismas cargas que la semana anterior (o −5-10 %)':'redondea al disco o mancuerna más cercano'}</span>`:`<span class="hint">sin C8: elige el peso que te deje RIR ${esc(rir)} al final del rango</span>`}
 function exCard(ex,w,wu,now){
  const st=setsFor(w,ex);if(!st.n)return'';
  const rir=rirFor(w,ex),c8=S.c8[ex.id],ld=loadFor(w,ex,c8),c=cfg(w);
@@ -660,8 +703,7 @@ function exCard(ex,w,wu,now){
  const pair=ex.ss?EX.find(e=>e.k==ex.ss&&e.d==ex.d):null;
  let load;
  if(ex.bw)load=`<span class="hint">Peso corporal. Si haces más del tope del rango con RIR ${esc(rir)}, añade lastre o una variante más difícil.</span>`;
- else load=`<label for="c8-${ex.id}">Tu C8 (kg)</label><input id="c8-${ex.id}" class="c8" data-ex="${ex.id}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="—" value="${c8>0?c8:''}">`+
-  (ld?`<output>≈ ${fmt(ld)} kg</output><span class="hint">${c.t=='dl'?'mismas cargas que la semana anterior (o −5-10 %)':'redondea al disco o mancuerna más cercano'}</span>`:`<span class="hint">sin C8: elige el peso que te deje RIR ${esc(rir)} al final del rango</span>`);
+ else load=`<label for="c8-${ex.id}">Tu C8 (kg)</label><input id="c8-${ex.id}" class="c8" data-ex="${ex.id}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="—" value="${c8>0?fmt(c8):''}"><span class="ldout">${ldOut(w,ex,ld)}</span>`;
  const prog=`Progresión: cuando hagas ${st.n} × ${ex.r[1]} con RIR ${esc(rir)}, sube ${ex.d[0]=='P'?'≈5 %':'≈2,5-5 %'} y vuelve a ${ex.r[0]} repeticiones.`;
  return `<article class="ex${ex.ss?' ss':''}${all?' done':now?' now':''}" id="ex-${ex.id}">
  <div class="eh"><span class="k">${ex.k}</span><div><h3>${esc(ex.n)}</h3>${ex.alt?`<p class="mus">${esc(ex.alt)}</p>`:''}<p class="mus"><b>${prim.join(', ')}</b>${sec.length?` · ayudan: ${sec.join(', ')} (½ serie)`:''}</p>${pair?`<span class="tag">Superserie con ${pair.k}: ${esc(pair.n)}</span>`:''}${st.add?`<br><span class="tag add">+1 serie desde esta semana${st.add.cond?' · '+st.add.cond:''}</span>`:''}</div></div>
@@ -738,19 +780,29 @@ $('day').addEventListener('input',e=>{
  const v=parseFloat(String(i.value).replace(',','.'));
  if(v>0)S.c8[i.dataset.ex]=v;else delete S.c8[i.dataset.ex];
  save();
- const ex=EX.find(x=>x.id==i.dataset.ex),ld=loadFor(S.week,ex,v),out=i.parentElement.querySelector('output'),hint=i.parentElement.querySelector('.hint');
- if(ld&&out){out.textContent='≈ '+fmt(ld)+' kg'}else{const pos=i.selectionStart;renderDay();const n=$('c8-'+ex.id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
+ // Solo se actualizan el peso calculado y la aproximación: la casilla no se toca, así el cursor no salta.
+ const ex=EX.find(x=>x.id==i.dataset.ex),ld=loadFor(S.week,ex,v),card=i.closest('.ex');
+ const o=card&&card.querySelector('.ldout');if(o)o.innerHTML=ldOut(S.week,ex,ld);
+ const wuEl=card&&card.querySelector('.wu');if(wuEl){const p=wuPlan(EX.filter(e=>e.d==ex.d),S.week)[ex.id];wuEl.outerHTML=wuHTML(p,ld)}
 });
-$('day').addEventListener('change',e=>{if(e.target.closest('.c8'))renderDay()});
 $('defmode').addEventListener('change',e=>{S.def=e.target.checked;save();renderBanner();renderDay();renderVida()});
 $('reset').addEventListener('click',()=>{const d=DAYS[S.day];for(const k of Object.keys(S.done)){const [w,id]=k.split('-');const ex=EX.find(x=>x.id==id);if(+w==S.week&&ex&&ex.d==d.id)delete S.done[k]}save();renderDay()});
 $('tplus').addEventListener('click',()=>{tEnd=Math.max(tEnd,Date.now())+15000;if(!tInt){tInt=setInterval(tick,250);$('timer').classList.remove('end')}tick()});
 $('tskip').addEventListener('click',()=>{clearInterval(tInt);tInt=null;$('timer').classList.remove('on','end')});
 
+
+// Pantalla de inicio
+function holaHoy(){
+ const d=DAYS[todayIdx],c=cfg(S.week);
+ const libre=d.rest||(d.id=='TC'&&c.b=='b1');
+ $('hola-d').innerHTML=libre?`Hoy, ${d.w.toLowerCase()}, toca <b>descanso</b>. Semana ${S.week} de 18.`:`Hoy toca <b>${d.n}</b> · semana ${S.week} de 18.`;
+}
+function holaFuera(){const h=$('hola');if(!h||h.classList.contains('out'))return;h.classList.add('out');document.body.classList.remove('locked');setTimeout(()=>h.remove(),450)}
+$('hola-go').addEventListener('click',holaFuera);
 function boot(d){
  if(d&&typeof d=='object'&&d.week)S=Object.assign(S,d);
  if(S.day==null)S.day=todayIdx;
- renderPlan();render();
+ renderPlan();render();holaHoy();$('hola-go').focus({preventScroll:true});
 }
 $('peso').addEventListener('input',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));S.peso=v>=30&&v<=250?v:null;save();renderVida()});
 $('dormir').addEventListener('input',e=>{if(/^\d{2}:\d{2}/.test(e.target.value)){S.dormir=e.target.value.slice(0,5);save();renderVida()}});
